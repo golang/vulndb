@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-6817",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-x27v-cqwr-28jx"
+  ],
+  "summary": "Quadratic complexity in Element.Text and Element.Tail in github.com/beevik/etree",
+  "details": "Element.Text and Element.Tail concatenate character data using repeated string addition in a loop over CharData children, resulting in quadratic time complexity and potential CPU exhaustion on crafted XML input.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/beevik/etree",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.7.1"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/beevik/etree",
+            "symbols": [
+              "Element.ChildElements",
+              "Element.FindElement",
+              "Element.FindElementPath",
+              "Element.FindElements",
+              "Element.FindElementsPath",
+              "Element.SelectElements",
+              "Element.Tail",
+              "Element.Text"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/beevik/etree/security/advisories/GHSA-x27v-cqwr-28jx"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/beevik/etree/commit/e1824d7d9471d608424a693bd0d276e0a7dcf46f"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/beevik/etree/releases/tag/v1.7.1"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-6817",
+    "review_status": "REVIEWED"
+  }
+}

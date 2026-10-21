@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-6793",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-102748",
+    "GHSA-qj98-gp63-54xj"
+  ],
+  "summary": "Unauthenticated HTTP admin removeNode denial of service in github.com/dgraph-io/dgraph",
+  "details": "Unauthenticated HTTP admin removeNode denial of service in github.com/dgraph-io/dgraph",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/dgraph-io/dgraph",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/dgraph-io/dgraph/dgraph/cmd/zero"
+          },
+          {
+            "path": "github.com/dgraph-io/dgraph/dgraph/cmd/alpha"
+          }
+        ]
+      }
+    },
+    {
+      "package": {
+        "name": "github.com/dgraph-io/dgraph/v25",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "25.4.0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/dgraph-io/dgraph/v25/dgraph/cmd/zero",
+            "symbols": [
+              "run"
+            ]
+          },
+          {
+            "path": "github.com/dgraph-io/dgraph/v25/dgraph/cmd/alpha",
+            "symbols": [
+              "getIPsFromString"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/dgraph-io/dgraph/security/advisories/GHSA-qj98-gp63-54xj"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/dgraph-io/dgraph/commit/c32f6041387fa631dbc057e265b71aec3384ead1"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/dgraph-io/dgraph/releases/tag/v25.4.0"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-6793",
+    "review_status": "REVIEWED"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-6821",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-qhrp-hfff-vphr"
+  ],
+  "summary": "Quadratic memory amplification in SignedInfo canonicalization in github.com/russellhaering/goxmldsig",
+  "details": "For non-exclusive canonicalization algorithms, goxmldsig deep-copies the element subtree at every node, allowing a deeply nested SignedInfo element to cause quadratic memory consumption.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/russellhaering/goxmldsig",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.6.1"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/russellhaering/goxmldsig/etreeutils",
+            "symbols": [
+              "NSDetatch",
+              "NSFindIterate",
+              "NSFindIterateCtx",
+              "NSFindOne",
+              "NSFindOneCtx",
+              "NSSelectOne",
+              "NSSelectOneCtx",
+              "NSTraverse",
+              "NSUnmarshalElement"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/russellhaering/goxmldsig/security/advisories/GHSA-qhrp-hfff-vphr"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/russellhaering/goxmldsig/commit/a225617bca510af9a5ad5ccf553f7d962b470729"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/russellhaering/goxmldsig/pull/195"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/russellhaering/goxmldsig/releases/tag/v1.6.1"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-6821",
+    "review_status": "REVIEWED"
+  }
+}

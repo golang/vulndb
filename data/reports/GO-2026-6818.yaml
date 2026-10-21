@@ -1,0 +1,27 @@
+id: GO-2026-6818
+modules:
+    - module: github.com/russellhaering/gosaml2
+      versions:
+        - fixed: 0.12.0
+      vulnerable_at: 0.11.0
+      packages:
+        - package: github.com/russellhaering/gosaml2/types
+          symbols:
+            - EncryptedAssertion.DecryptBytes
+          derived_symbols:
+            - EncryptedAssertion.Decrypt
+summary: Panic decrypting EncryptedAssertion with short CipherValue in github.com/russellhaering/gosaml2
+description: |-
+    Decrypting an EncryptedAssertion with AES-GCM encryption metadata and a
+    CipherValue shorter than the GCM nonce size causes a slice-bounds panic.
+ghsas:
+    - GHSA-5hj8-q7fv-qrj6
+references:
+    - advisory: https://github.com/russellhaering/gosaml2/security/advisories/GHSA-5hj8-q7fv-qrj6
+    - fix: https://github.com/russellhaering/gosaml2/commit/b2bd784b196b21f606faaa6a4eeae929bd75aa20
+    - fix: https://github.com/russellhaering/gosaml2/pull/281
+    - web: https://github.com/russellhaering/gosaml2/releases/tag/v0.12.0
+source:
+    id: go-security-team
+    created: 2026-10-21T08:03:52.862993-04:00
+review_status: REVIEWED

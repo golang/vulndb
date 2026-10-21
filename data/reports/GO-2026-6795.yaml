@@ -2,23 +2,47 @@ id: GO-2026-6795
 modules:
     - module: github.com/getkin/kin-openapi
       versions:
+        - introduced: 0.144.0
         - fixed: 0.148.0
       vulnerable_at: 0.147.0
-summary: |-
-    kin-openapi: YAML NaN/Inf Values Bypass Built-in Guards and Panic via OAS 3.1
-    Validation Path in github.com/getkin/kin-openapi
+      packages:
+        - package: github.com/getkin/kin-openapi/openapi3
+          symbols:
+            - Schema.VisitJSON
+          derived_symbols:
+            - Callback.Validate
+            - CallbackRef.Validate
+            - Components.Validate
+            - Content.Validate
+            - Encoding.Validate
+            - Header.Validate
+            - HeaderRef.Validate
+            - MediaType.Validate
+            - Operation.Validate
+            - Parameter.Validate
+            - ParameterRef.Validate
+            - Parameters.Validate
+            - PathItem.Validate
+            - Paths.Validate
+            - RequestBody.Validate
+            - RequestBodyRef.Validate
+            - Response.Validate
+            - ResponseRef.Validate
+            - Responses.Validate
+            - Schema.Validate
+            - SchemaRef.Validate
+            - T.Validate
+            - T.ValidateSchemaJSON
+summary: Panic on YAML NaN/Inf values in OAS 3.1 validation in github.com/getkin/kin-openapi
 cves:
     - CVE-2026-100352
 ghsas:
     - GHSA-rj39-cv6w-8wv7
 references:
     - advisory: https://github.com/getkin/kin-openapi/security/advisories/GHSA-rj39-cv6w-8wv7
-    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-100352
     - fix: https://github.com/getkin/kin-openapi/commit/4487f198ab8be0c37d6ca72c54f5dca4dc25270e
     - web: https://github.com/getkin/kin-openapi/releases/tag/v0.148.0
-notes:
-    - create: failed to auto-populate symbols
 source:
     id: GHSA-rj39-cv6w-8wv7
     created: 2026-10-19T08:41:40.545999-04:00
-review_status: NEEDS_REVIEW
+review_status: REVIEWED

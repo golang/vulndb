@@ -1,0 +1,49 @@
+id: GO-2026-6811
+modules:
+    - module: github.com/go-jose/go-jose
+      vulnerable_at: 2.6.3+incompatible
+      packages:
+        - package: github.com/go-jose/go-jose/cipher
+          symbols:
+            - NewCBCHMAC
+            - unpadBuffer
+          derived_symbols:
+            - cbcAEAD.Open
+    - module: github.com/go-jose/go-jose/v3
+      vulnerable_at: 3.0.5
+      packages:
+        - package: github.com/go-jose/go-jose/v3/cipher
+          symbols:
+            - NewCBCHMAC
+            - unpadBuffer
+          derived_symbols:
+            - cbcAEAD.Open
+    - module: github.com/go-jose/go-jose/v4
+      versions:
+        - fixed: 4.1.5
+      vulnerable_at: 4.1.4
+      packages:
+        - package: github.com/go-jose/go-jose/v4/cipher
+          symbols:
+            - NewCBCHMAC
+            - unpadBuffer
+          derived_symbols:
+            - cbcAEAD.Open
+summary: Panic during CBC-HMAC processing in github.com/go-jose/go-jose
+description: |-
+    Decrypting a ciphertext with A128CBC-HS256, A192CBC-HS384, or A256CBC-HS512 can
+    result in a panic on untrusted input due to insufficient validation of key and
+    buffer lengths.
+ghsas:
+    - GHSA-4w3g-jfj2-cw2q
+references:
+    - advisory: https://github.com/go-jose/go-jose/security/advisories/GHSA-4w3g-jfj2-cw2q
+    - fix: https://github.com/go-jose/go-jose/commit/6b364f3b429a4081b069766f873e164be2c5d77c
+    - fix: https://github.com/go-jose/go-jose/commit/74114c2fa22669a2b2a296746eaa82e15566fd54
+    - fix: https://github.com/go-jose/go-jose/pull/291
+    - fix: https://github.com/go-jose/go-jose/pull/292
+    - web: https://github.com/go-jose/go-jose/releases/tag/v4.1.5
+source:
+    id: go-security-team
+    created: 2026-10-21T08:04:01.158959-04:00
+review_status: REVIEWED

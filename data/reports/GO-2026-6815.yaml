@@ -1,0 +1,30 @@
+id: GO-2026-6815
+modules:
+    - module: github.com/beevik/etree
+      versions:
+        - fixed: 1.7.0
+      vulnerable_at: 1.6.0
+      packages:
+        - package: github.com/beevik/etree
+          symbols:
+            - compiler.parseFilter
+          derived_symbols:
+            - CompilePath
+            - Element.FindElement
+            - Element.FindElements
+            - Element.FindElementsSeq
+            - MustCompilePath
+summary: Panic in CompilePath on malformed filter expression in github.com/beevik/etree
+description: |-
+    CompilePath panics with an index-out-of-range error when given a path whose
+    filter body begins with '=' followed by a quoted value.
+ghsas:
+    - GHSA-f965-f62m-c42m
+references:
+    - advisory: https://github.com/beevik/etree/security/advisories/GHSA-f965-f62m-c42m
+    - fix: https://github.com/beevik/etree/commit/62d8a79f0c21a4f6e121313483f0360846594fa6
+    - web: https://github.com/beevik/etree/releases/tag/v1.7.0
+source:
+    id: go-security-team
+    created: 2026-10-21T08:03:55.568616-04:00
+review_status: REVIEWED

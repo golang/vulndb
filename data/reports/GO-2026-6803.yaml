@@ -1,0 +1,26 @@
+id: GO-2026-6803
+modules:
+    - module: github.com/gomarkdown/markdown
+      versions:
+        - fixed: 0.0.0-20260724235538-61af6e1e6971
+      vulnerable_at: 0.0.0-20260614204949-e08cff860f76
+      packages:
+        - package: github.com/gomarkdown/markdown/parser
+          symbols:
+            - IsSafeURL
+          derived_symbols:
+            - Parser.Block
+            - Parser.Inline
+            - Parser.Parse
+summary: IsSafeURL panics on short URLs in github.com/gomarkdown/markdown
+cves:
+    - CVE-2026-102941
+ghsas:
+    - GHSA-cv23-7vc5-jfh7
+references:
+    - advisory: https://github.com/gomarkdown/markdown/security/advisories/GHSA-cv23-7vc5-jfh7
+    - fix: https://github.com/gomarkdown/markdown/commit/61af6e1e69710c5ca13cfbaaaa1bc11bc763a8a9
+source:
+    id: GHSA-cv23-7vc5-jfh7
+    created: 2026-10-21T08:04:29.518747-04:00
+review_status: REVIEWED

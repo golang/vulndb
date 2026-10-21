@@ -1,0 +1,28 @@
+id: GO-2026-6824
+modules:
+    - module: github.com/go-chi/chi/v5
+      versions:
+        - introduced: 5.0.11
+        - fixed: 5.5.0
+      vulnerable_at: 5.4.0
+      packages:
+        - package: github.com/go-chi/chi/v5/middleware
+          symbols:
+            - SupressNotFound
+summary: Route context mutation in SupressNotFound middleware in github.com/go-chi/chi
+description: |-
+    middleware.SupressNotFound calls Match with the live request routing context,
+    mutating URLParams and RoutePath before the subsequent handler dispatch and
+    allowing a mounted request to reach an outer handler with retained route
+    parameters.
+ghsas:
+    - GHSA-rqrp-8cg2-5958
+references:
+    - advisory: https://github.com/go-chi/chi/security/advisories/GHSA-rqrp-8cg2-5958
+    - fix: https://github.com/go-chi/chi/commit/3a33ba578e0dd93444e0ff386cc26e665d92e31e
+    - fix: https://github.com/go-chi/chi/pull/1220
+    - web: https://github.com/go-chi/chi/releases/tag/v5.5.0
+source:
+    id: go-security-team
+    created: 2026-10-21T08:03:46.748018-04:00
+review_status: REVIEWED

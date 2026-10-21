@@ -1,0 +1,33 @@
+id: GO-2026-6817
+modules:
+    - module: github.com/beevik/etree
+      versions:
+        - fixed: 1.7.1
+      vulnerable_at: 1.7.0
+      packages:
+        - package: github.com/beevik/etree
+          symbols:
+            - Element.Text
+            - Element.Tail
+          derived_symbols:
+            - Element.ChildElements
+            - Element.FindElement
+            - Element.FindElementPath
+            - Element.FindElements
+            - Element.FindElementsPath
+            - Element.SelectElements
+summary: Quadratic complexity in Element.Text and Element.Tail in github.com/beevik/etree
+description: |-
+    Element.Text and Element.Tail concatenate character data using repeated string
+    addition in a loop over CharData children, resulting in quadratic time
+    complexity and potential CPU exhaustion on crafted XML input.
+ghsas:
+    - GHSA-x27v-cqwr-28jx
+references:
+    - advisory: https://github.com/beevik/etree/security/advisories/GHSA-x27v-cqwr-28jx
+    - fix: https://github.com/beevik/etree/commit/e1824d7d9471d608424a693bd0d276e0a7dcf46f
+    - web: https://github.com/beevik/etree/releases/tag/v1.7.1
+source:
+    id: go-security-team
+    created: 2026-10-21T08:03:53.618418-04:00
+review_status: REVIEWED

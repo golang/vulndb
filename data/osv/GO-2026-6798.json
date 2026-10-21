@@ -34,7 +34,16 @@
           ]
         }
       ],
-      "ecosystem_specific": {}
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "vitess.io/vitess/go/vt/vttablet/tabletserver",
+            "symbols": [
+              "twopczHandler"
+            ]
+          }
+        ]
+      }
     }
   ],
   "references": [
@@ -43,31 +52,27 @@
       "url": "https://github.com/vitessio/vitess/security/advisories/GHSA-v75v-6fpf-gvw8"
     },
     {
-      "type": "ADVISORY",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104252"
-    },
-    {
-      "type": "WEB",
+      "type": "FIX",
       "url": "https://github.com/vitessio/vitess/commit/3140c1846cd120db34f33b2083139b4ab638aed2"
     },
     {
-      "type": "WEB",
+      "type": "FIX",
       "url": "https://github.com/vitessio/vitess/commit/976e1e0d78f9d29d02e5e31b4aa7e180648f08af"
     },
     {
-      "type": "WEB",
+      "type": "FIX",
       "url": "https://github.com/vitessio/vitess/commit/c1ed96302e658190168c971afdac730cf70e43f7"
     },
     {
-      "type": "WEB",
+      "type": "FIX",
       "url": "https://github.com/vitessio/vitess/pull/20255"
     },
     {
-      "type": "WEB",
+      "type": "FIX",
       "url": "https://github.com/vitessio/vitess/pull/20273"
     },
     {
-      "type": "WEB",
+      "type": "FIX",
       "url": "https://github.com/vitessio/vitess/pull/20274"
     },
     {
@@ -81,6 +86,6 @@
   ],
   "database_specific": {
     "url": "https://pkg.go.dev/vuln/GO-2026-6798",
-    "review_status": "UNREVIEWED"
+    "review_status": "REVIEWED"
   }
 }

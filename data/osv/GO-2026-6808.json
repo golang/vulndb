@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-6808",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-953h-535j-jg2v"
+  ],
+  "summary": "MCP session hijacking via unverified subject and default seed in github.com/envoyproxy/ai-gateway",
+  "details": "MCP session hijacking via unverified subject and default seed in github.com/envoyproxy/ai-gateway",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/envoyproxy/ai-gateway",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.4.0-rc1"
+            },
+            {
+              "fixed": "1.2.0-rc1"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/envoyproxy/ai-gateway/cmd/extproc/mainlib",
+            "symbols": [
+              "Main",
+              "parseAndValidateFlags"
+            ]
+          },
+          {
+            "path": "github.com/envoyproxy/ai-gateway/internal/mcpproxy",
+            "symbols": [
+              "clientToGatewaySessionID.backendSessionIDs",
+              "mcpRequestContext.serveGET",
+              "mcpRequestContext.servePOST",
+              "mcpRequestContext.serverDELETE",
+              "mcpRequestContext.sessionFromID"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/theagentrouter/agent-router/security/advisories/GHSA-953h-535j-jg2v"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/theagentrouter/agent-router/commit/0d1e73037076d72251342d0ea578a36ffb7002c7"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/theagentrouter/agent-router/commit/994579660ae2a9f2feef3cb77766e155746858b4"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/theagentrouter/agent-router/pull/2740"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/theagentrouter/agent-router/pull/2755"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-6808",
+    "review_status": "REVIEWED"
+  }
+}

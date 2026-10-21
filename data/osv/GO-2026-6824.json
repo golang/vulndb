@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-6824",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-rqrp-8cg2-5958"
+  ],
+  "summary": "Route context mutation in SupressNotFound middleware in github.com/go-chi/chi",
+  "details": "middleware.SupressNotFound calls Match with the live request routing context, mutating URLParams and RoutePath before the subsequent handler dispatch and allowing a mounted request to reach an outer handler with retained route parameters.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/go-chi/chi/v5",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "5.0.11"
+            },
+            {
+              "fixed": "5.5.0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/go-chi/chi/v5/middleware",
+            "symbols": [
+              "SupressNotFound"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/go-chi/chi/security/advisories/GHSA-rqrp-8cg2-5958"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/go-chi/chi/commit/3a33ba578e0dd93444e0ff386cc26e665d92e31e"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/go-chi/chi/pull/1220"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/go-chi/chi/releases/tag/v5.5.0"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-6824",
+    "review_status": "REVIEWED"
+  }
+}

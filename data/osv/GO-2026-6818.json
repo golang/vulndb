@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-6818",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-5hj8-q7fv-qrj6"
+  ],
+  "summary": "Panic decrypting EncryptedAssertion with short CipherValue in github.com/russellhaering/gosaml2",
+  "details": "Decrypting an EncryptedAssertion with AES-GCM encryption metadata and a CipherValue shorter than the GCM nonce size causes a slice-bounds panic.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/russellhaering/gosaml2",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "0.12.0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/russellhaering/gosaml2/types",
+            "symbols": [
+              "EncryptedAssertion.Decrypt",
+              "EncryptedAssertion.DecryptBytes"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/russellhaering/gosaml2/security/advisories/GHSA-5hj8-q7fv-qrj6"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/russellhaering/gosaml2/commit/b2bd784b196b21f606faaa6a4eeae929bd75aa20"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/russellhaering/gosaml2/pull/281"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/russellhaering/gosaml2/releases/tag/v0.12.0"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-6818",
+    "review_status": "REVIEWED"
+  }
+}

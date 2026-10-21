@@ -1,0 +1,35 @@
+id: GO-2026-6814
+modules:
+    - module: github.com/beevik/etree
+      versions:
+        - fixed: 1.7.0
+      vulnerable_at: 1.6.0
+      packages:
+        - package: github.com/beevik/etree
+          symbols:
+            - CharData.WriteTo
+            - Comment.WriteTo
+            - Directive.WriteTo
+            - ProcInst.WriteTo
+          derived_symbols:
+            - Document.WriteTo
+            - Document.WriteToBytes
+            - Document.WriteToFile
+            - Document.WriteToString
+            - Element.WriteTo
+summary: XML injection via unescaped CDATA, Comment, ProcInst, or Directive in github.com/beevik/etree
+description: |-
+    When serializing a document, etree writes the raw Data or Inst string of CDATA,
+    Comment, Directive, and ProcInst tokens between delimiters without escaping or
+    validation, allowing an attacker to close the delimiter early and inject
+    arbitrary XML elements.
+ghsas:
+    - GHSA-2mj8-7fmf-pr7x
+references:
+    - advisory: https://github.com/beevik/etree/security/advisories/GHSA-2mj8-7fmf-pr7x
+    - fix: https://github.com/beevik/etree/commit/936bc58c361def8bbd6100854ac89117a0d9f2e4
+    - web: https://github.com/beevik/etree/releases/tag/v1.7.0
+source:
+    id: go-security-team
+    created: 2026-10-21T08:03:56.39955-04:00
+review_status: REVIEWED

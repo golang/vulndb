@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-6823",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-j6qf-3m9c-vwj3"
+  ],
+  "summary": "Client IP spoofing in ClientIPFromXFF via X-Forwarded-For in github.com/go-chi/chi",
+  "details": "ClientIPFromXFF and ClientIPFromXFFTrustedProxies skip X-Forwarded-For entries in configured trusted CIDRs without verifying that the direct TCP peer in http.Request.RemoteAddr belongs to a trusted proxy.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/go-chi/chi/v5",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "5.3.0"
+            },
+            {
+              "fixed": "5.4.0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/go-chi/chi/v5/middleware",
+            "symbols": [
+              "ClientIPFromHeader",
+              "ClientIPFromXFF",
+              "ClientIPFromXFFTrustedProxies"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/go-chi/chi/security/advisories/GHSA-j6qf-3m9c-vwj3"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/go-chi/chi/commit/7f9b7448f51d28804fac98c0a17bc2a7cec1079f"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/go-chi/chi/pull/1214"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/go-chi/chi/releases/tag/v5.4.0"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-6823",
+    "review_status": "REVIEWED"
+  }
+}

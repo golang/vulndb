@@ -1,0 +1,32 @@
+id: GO-2026-6808
+modules:
+    - module: github.com/envoyproxy/ai-gateway
+      versions:
+        - introduced: 0.4.0-rc1
+        - fixed: 1.2.0-rc1
+      vulnerable_at: 1.1.0
+      packages:
+        - package: github.com/envoyproxy/ai-gateway/cmd/extproc/mainlib
+          symbols:
+            - Main
+            - parseAndValidateFlags
+        - package: github.com/envoyproxy/ai-gateway/internal/mcpproxy
+          symbols:
+            - mcpRequestContext.serveGET
+            - mcpRequestContext.serverDELETE
+            - mcpRequestContext.sessionFromID
+            - mcpRequestContext.servePOST
+            - clientToGatewaySessionID.backendSessionIDs
+summary: MCP session hijacking via unverified subject and default seed in github.com/envoyproxy/ai-gateway
+ghsas:
+    - GHSA-953h-535j-jg2v
+references:
+    - advisory: https://github.com/theagentrouter/agent-router/security/advisories/GHSA-953h-535j-jg2v
+    - fix: https://github.com/theagentrouter/agent-router/commit/0d1e73037076d72251342d0ea578a36ffb7002c7
+    - fix: https://github.com/theagentrouter/agent-router/commit/994579660ae2a9f2feef3cb77766e155746858b4
+    - web: https://github.com/theagentrouter/agent-router/pull/2740
+    - web: https://github.com/theagentrouter/agent-router/pull/2755
+source:
+    id: GHSA-953h-535j-jg2v
+    created: 2026-10-21T08:04:04.271143-04:00
+review_status: REVIEWED

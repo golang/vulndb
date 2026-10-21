@@ -1,0 +1,35 @@
+id: GO-2026-6821
+modules:
+    - module: github.com/russellhaering/goxmldsig
+      versions:
+        - fixed: 1.6.1
+      vulnerable_at: 1.6.0
+      packages:
+        - package: github.com/russellhaering/goxmldsig/etreeutils
+          symbols:
+            - NSDetatch
+          derived_symbols:
+            - NSFindIterate
+            - NSFindIterateCtx
+            - NSFindOne
+            - NSFindOneCtx
+            - NSSelectOne
+            - NSSelectOneCtx
+            - NSTraverse
+            - NSUnmarshalElement
+summary: Quadratic memory amplification in SignedInfo canonicalization in github.com/russellhaering/goxmldsig
+description: |-
+    For non-exclusive canonicalization algorithms, goxmldsig deep-copies the element
+    subtree at every node, allowing a deeply nested SignedInfo element to cause
+    quadratic memory consumption.
+ghsas:
+    - GHSA-qhrp-hfff-vphr
+references:
+    - advisory: https://github.com/russellhaering/goxmldsig/security/advisories/GHSA-qhrp-hfff-vphr
+    - fix: https://github.com/russellhaering/goxmldsig/commit/a225617bca510af9a5ad5ccf553f7d962b470729
+    - fix: https://github.com/russellhaering/goxmldsig/pull/195
+    - web: https://github.com/russellhaering/goxmldsig/releases/tag/v1.6.1
+source:
+    id: go-security-team
+    created: 2026-10-21T08:03:50.391568-04:00
+review_status: REVIEWED

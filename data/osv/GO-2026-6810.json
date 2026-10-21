@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-6810",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-mgcc-cww5-fp2q"
+  ],
+  "summary": "Denial of service when parsing JWKs with RSA keys in github.com/go-jose/go-jose",
+  "details": "A crafted RSA key inside a JWK can cause operations that parse JWKs to consume excessive CPU because go-jose does not check bounds on the RSA modulus and primes before calling crypto/rsa.PrivateKey.Validate.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/go-jose/go-jose",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/go-jose/go-jose",
+            "symbols": [
+              "JSONWebEncryption.Decrypt",
+              "JSONWebEncryption.DecryptMulti",
+              "JSONWebKey.UnmarshalJSON",
+              "JSONWebKey.Valid",
+              "ParseDetached",
+              "ParseEncrypted",
+              "ParseSigned",
+              "rawHeader.sanitized",
+              "rawJSONWebEncryption.sanitized",
+              "rawJSONWebKey.rsaPrivateKey",
+              "rawJSONWebSignature.sanitized"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": {
+        "name": "github.com/go-jose/go-jose/v3",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/go-jose/go-jose/v3",
+            "symbols": [
+              "JSONWebEncryption.Decrypt",
+              "JSONWebEncryption.DecryptMulti",
+              "JSONWebKey.UnmarshalJSON",
+              "JSONWebKey.Valid",
+              "ParseDetached",
+              "ParseEncrypted",
+              "ParseSigned",
+              "rawHeader.sanitized",
+              "rawJSONWebEncryption.sanitized",
+              "rawJSONWebKey.rsaPrivateKey",
+              "rawJSONWebSignature.sanitized"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": {
+        "name": "github.com/go-jose/go-jose/v4",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "4.1.6"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/go-jose/go-jose/v4",
+            "symbols": [
+              "JSONWebEncryption.Decrypt",
+              "JSONWebEncryption.DecryptMulti",
+              "JSONWebKey.UnmarshalJSON",
+              "JSONWebKey.Valid",
+              "ParseDetached",
+              "ParseEncrypted",
+              "ParseEncryptedCompact",
+              "ParseEncryptedJSON",
+              "ParseSigned",
+              "ParseSignedCompact",
+              "ParseSignedJSON",
+              "rawHeader.sanitized",
+              "rawJSONWebEncryption.sanitized",
+              "rawJSONWebKey.rsaPrivateKey",
+              "rawJSONWebSignature.sanitized"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/go-jose/go-jose/security/advisories/GHSA-mgcc-cww5-fp2q"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/go-jose/go-jose/commit/a0111f82742fa92bceec9ede40845e73319e6230"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/go-jose/go-jose/releases/tag/v4.1.6"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-6810",
+    "review_status": "REVIEWED"
+  }
+}

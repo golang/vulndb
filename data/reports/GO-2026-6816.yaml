@@ -1,0 +1,30 @@
+id: GO-2026-6816
+modules:
+    - module: github.com/beevik/etree
+      versions:
+        - fixed: 1.7.0
+      vulnerable_at: 1.6.0
+      packages:
+        - package: github.com/beevik/etree
+          symbols:
+            - Element.readFrom
+          derived_symbols:
+            - Document.ReadFrom
+            - Document.ReadFromBytes
+            - Document.ReadFromFile
+            - Document.ReadFromString
+summary: Stack overflow when parsing and handling deeply nested XML in github.com/beevik/etree
+description: |-
+    etree parses XML iteratively without a nesting-depth limit, allowing deeply
+    nested XML input to trigger an unrecoverable stack overflow when the parsed tree
+    is subsequently serialized, copied, or indented.
+ghsas:
+    - GHSA-qm2r-qg5g-crr3
+references:
+    - advisory: https://github.com/beevik/etree/security/advisories/GHSA-qm2r-qg5g-crr3
+    - fix: https://github.com/beevik/etree/commit/1215e0ad7fec6b2eff22dc92b82e8d99d7447c8d
+    - web: https://github.com/beevik/etree/releases/tag/v1.7.0
+source:
+    id: go-security-team
+    created: 2026-10-21T08:03:54.868564-04:00
+review_status: REVIEWED

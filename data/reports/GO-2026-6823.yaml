@@ -1,0 +1,29 @@
+id: GO-2026-6823
+modules:
+    - module: github.com/go-chi/chi/v5
+      versions:
+        - introduced: 5.3.0
+        - fixed: 5.4.0
+      vulnerable_at: 5.3.2
+      packages:
+        - package: github.com/go-chi/chi/v5/middleware
+          symbols:
+            - ClientIPFromHeader
+            - ClientIPFromXFF
+            - ClientIPFromXFFTrustedProxies
+summary: Client IP spoofing in ClientIPFromXFF via X-Forwarded-For in github.com/go-chi/chi
+description: |-
+    ClientIPFromXFF and ClientIPFromXFFTrustedProxies skip X-Forwarded-For entries
+    in configured trusted CIDRs without verifying that the direct TCP peer in
+    http.Request.RemoteAddr belongs to a trusted proxy.
+ghsas:
+    - GHSA-j6qf-3m9c-vwj3
+references:
+    - advisory: https://github.com/go-chi/chi/security/advisories/GHSA-j6qf-3m9c-vwj3
+    - fix: https://github.com/go-chi/chi/commit/7f9b7448f51d28804fac98c0a17bc2a7cec1079f
+    - fix: https://github.com/go-chi/chi/pull/1214
+    - web: https://github.com/go-chi/chi/releases/tag/v5.4.0
+source:
+    id: go-security-team
+    created: 2026-10-21T08:03:48.289726-04:00
+review_status: REVIEWED

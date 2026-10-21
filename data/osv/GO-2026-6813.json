@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-6813",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-6mp9-8xrw-74r4"
+  ],
+  "summary": "Panics in JSON parsing and CBC-HMAC processing in github.com/go-jose/go-jose",
+  "details": "Parsing deeply nested JSON structures can exceed Go's stack limit, and decrypting a ciphertext with A128CBC-HS256, A192CBC-HS384, or A256CBC-HS512 can panic on untrusted input.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/go-jose/go-jose",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/go-jose/go-jose/cipher",
+            "symbols": [
+              "NewCBCHMAC",
+              "cbcAEAD.Open",
+              "unpadBuffer"
+            ]
+          },
+          {
+            "path": "github.com/go-jose/go-jose/json",
+            "symbols": [
+              "Compact",
+              "Decoder.Decode",
+              "Decoder.Token",
+              "Encoder.Encode",
+              "Indent",
+              "Marshal",
+              "MarshalIndent",
+              "Unmarshal",
+              "scanner.eof",
+              "scanner.pushParseState",
+              "stateBeginValue"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": {
+        "name": "github.com/go-jose/go-jose/v3",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/go-jose/go-jose/v3/cipher",
+            "symbols": [
+              "NewCBCHMAC",
+              "cbcAEAD.Open",
+              "unpadBuffer"
+            ]
+          },
+          {
+            "path": "github.com/go-jose/go-jose/v3/json",
+            "symbols": [
+              "Compact",
+              "Decoder.Decode",
+              "Decoder.Token",
+              "Encoder.Encode",
+              "Indent",
+              "Marshal",
+              "MarshalIndent",
+              "Unmarshal",
+              "scanner.eof",
+              "scanner.pushParseState",
+              "stateBeginValue"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": {
+        "name": "github.com/go-jose/go-jose/v4",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "4.1.5"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/go-jose/go-jose/v4/cipher",
+            "symbols": [
+              "NewCBCHMAC",
+              "cbcAEAD.Open",
+              "unpadBuffer"
+            ]
+          },
+          {
+            "path": "github.com/go-jose/go-jose/v4/json",
+            "symbols": [
+              "Compact",
+              "Decoder.Decode",
+              "Decoder.Token",
+              "Encoder.Encode",
+              "Indent",
+              "Marshal",
+              "MarshalIndent",
+              "Unmarshal",
+              "scanner.eof",
+              "scanner.pushParseState",
+              "stateBeginValue"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/go-jose/go-jose/security/advisories/GHSA-6mp9-8xrw-74r4"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/go-jose/go-jose/commit/6b364f3b429a4081b069766f873e164be2c5d77c"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/go-jose/go-jose/commit/74114c2fa22669a2b2a296746eaa82e15566fd54"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/go-jose/go-jose/commit/a31af25836222f4c45d366d6e8f9b1049dd9935a"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/go-jose/go-jose/releases/tag/v4.1.5"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-6813",
+    "review_status": "REVIEWED"
+  }
+}

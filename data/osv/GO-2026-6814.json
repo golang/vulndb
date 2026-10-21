@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-6814",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-2mj8-7fmf-pr7x"
+  ],
+  "summary": "XML injection via unescaped CDATA, Comment, ProcInst, or Directive in github.com/beevik/etree",
+  "details": "When serializing a document, etree writes the raw Data or Inst string of CDATA, Comment, Directive, and ProcInst tokens between delimiters without escaping or validation, allowing an attacker to close the delimiter early and inject arbitrary XML elements.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/beevik/etree",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.7.0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/beevik/etree",
+            "symbols": [
+              "CharData.WriteTo",
+              "Comment.WriteTo",
+              "Directive.WriteTo",
+              "Document.WriteTo",
+              "Document.WriteToBytes",
+              "Document.WriteToFile",
+              "Document.WriteToString",
+              "Element.WriteTo",
+              "ProcInst.WriteTo"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/beevik/etree/security/advisories/GHSA-2mj8-7fmf-pr7x"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/beevik/etree/commit/936bc58c361def8bbd6100854ac89117a0d9f2e4"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/beevik/etree/releases/tag/v1.7.0"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-6814",
+    "review_status": "REVIEWED"
+  }
+}

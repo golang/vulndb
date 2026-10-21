@@ -1,0 +1,31 @@
+id: GO-2026-6793
+modules:
+    - module: github.com/dgraph-io/dgraph
+      vulnerable_at: 1.2.8
+      packages:
+        - package: github.com/dgraph-io/dgraph/dgraph/cmd/zero
+        - package: github.com/dgraph-io/dgraph/dgraph/cmd/alpha
+    - module: github.com/dgraph-io/dgraph/v25
+      versions:
+        - fixed: 25.4.0
+      vulnerable_at: 25.4.0-preview1
+      packages:
+        - package: github.com/dgraph-io/dgraph/v25/dgraph/cmd/zero
+          symbols:
+            - run
+        - package: github.com/dgraph-io/dgraph/v25/dgraph/cmd/alpha
+          symbols:
+            - getIPsFromString
+summary: Unauthenticated HTTP admin removeNode denial of service in github.com/dgraph-io/dgraph
+cves:
+    - CVE-2026-102748
+ghsas:
+    - GHSA-qj98-gp63-54xj
+references:
+    - advisory: https://github.com/dgraph-io/dgraph/security/advisories/GHSA-qj98-gp63-54xj
+    - fix: https://github.com/dgraph-io/dgraph/commit/c32f6041387fa631dbc057e265b71aec3384ead1
+    - web: https://github.com/dgraph-io/dgraph/releases/tag/v25.4.0
+source:
+    id: GHSA-qj98-gp63-54xj
+    created: 2026-10-21T08:05:17.245648-04:00
+review_status: REVIEWED
