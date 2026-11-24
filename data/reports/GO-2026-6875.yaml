@@ -5,27 +5,70 @@ modules:
         - introduced: 4.0.0
         - fixed: 4.16.3
       vulnerable_at: 4.16.2
+      packages:
+        - package: github.com/labstack/echo/v4/middleware
+          symbols:
+            - ProxyWithConfig
+            - proxyHTTP
+          derived_symbols:
+            - Proxy
     - module: github.com/labstack/echo/v5
       versions:
         - fixed: 5.4.0
       vulnerable_at: 5.3.1
       packages:
-        - package: github.com/labstack/echo/v5
-          symbols:
-            - Context.Scheme
-            - Context.JSONPBlob
-            - StaticDirectoryHandler
-            - NewWithConfig
-            - sanitizeURI
-            - Context.jsonPBlob
-            - isValidProto
         - package: github.com/labstack/echo/v5/middleware
           symbols:
-            - sanitizeURI
-            - StaticConfig.ToMiddleware
-            - MethodOverrideConfig.ToMiddleware
-            - SecureConfig.ToMiddleware
             - ProxyConfig.ToMiddleware
+          derived_symbols:
+            - AddTrailingSlash
+            - AddTrailingSlashWithConfig
+            - BasicAuth
+            - BasicAuthWithConfig
+            - BodyDump
+            - BodyDumpWithConfig
+            - BodyLimit
+            - BodyLimitWithConfig
+            - CORS
+            - CORSWithConfig
+            - CSRF
+            - CSRFWithConfig
+            - ContextTimeout
+            - ContextTimeoutWithConfig
+            - Decompress
+            - DecompressWithConfig
+            - Gzip
+            - GzipWithConfig
+            - HTTPSNonWWWRedirect
+            - HTTPSNonWWWRedirectWithConfig
+            - HTTPSRedirect
+            - HTTPSRedirectWithConfig
+            - HTTPSWWWRedirect
+            - HTTPSWWWRedirectWithConfig
+            - KeyAuth
+            - KeyAuthWithConfig
+            - MethodOverride
+            - MethodOverrideWithConfig
+            - NonWWWRedirect
+            - NonWWWRedirectWithConfig
+            - Proxy
+            - ProxyWithConfig
+            - RateLimiter
+            - RateLimiterWithConfig
+            - Recover
+            - RecoverWithConfig
+            - RemoveTrailingSlash
+            - RemoveTrailingSlashWithConfig
+            - RequestID
+            - RequestIDWithConfig
+            - Rewrite
+            - RewriteWithConfig
+            - Secure
+            - SecureWithConfig
+            - Static
+            - StaticWithConfig
+            - WWWRedirect
+            - WWWRedirectWithConfig
 summary: |-
     Reverse Proxy Forwards Attacker-Supplied X-Real-IP to Upstream by Default in
     github.com/labstack/echo

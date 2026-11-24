@@ -28,7 +28,18 @@
           ]
         }
       ],
-      "ecosystem_specific": {}
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/labstack/echo/v4/middleware",
+            "symbols": [
+              "Proxy",
+              "ProxyWithConfig",
+              "proxyHTTP"
+            ]
+          }
+        ]
+      }
     },
     {
       "package": {
@@ -51,25 +62,57 @@
       "ecosystem_specific": {
         "imports": [
           {
-            "path": "github.com/labstack/echo/v5",
-            "symbols": [
-              "Context.JSONPBlob",
-              "Context.Scheme",
-              "Context.jsonPBlob",
-              "NewWithConfig",
-              "StaticDirectoryHandler",
-              "isValidProto",
-              "sanitizeURI"
-            ]
-          },
-          {
             "path": "github.com/labstack/echo/v5/middleware",
             "symbols": [
-              "MethodOverrideConfig.ToMiddleware",
+              "AddTrailingSlash",
+              "AddTrailingSlashWithConfig",
+              "BasicAuth",
+              "BasicAuthWithConfig",
+              "BodyDump",
+              "BodyDumpWithConfig",
+              "BodyLimit",
+              "BodyLimitWithConfig",
+              "CORS",
+              "CORSWithConfig",
+              "CSRF",
+              "CSRFWithConfig",
+              "ContextTimeout",
+              "ContextTimeoutWithConfig",
+              "Decompress",
+              "DecompressWithConfig",
+              "Gzip",
+              "GzipWithConfig",
+              "HTTPSNonWWWRedirect",
+              "HTTPSNonWWWRedirectWithConfig",
+              "HTTPSRedirect",
+              "HTTPSRedirectWithConfig",
+              "HTTPSWWWRedirect",
+              "HTTPSWWWRedirectWithConfig",
+              "KeyAuth",
+              "KeyAuthWithConfig",
+              "MethodOverride",
+              "MethodOverrideWithConfig",
+              "NonWWWRedirect",
+              "NonWWWRedirectWithConfig",
+              "Proxy",
               "ProxyConfig.ToMiddleware",
-              "SecureConfig.ToMiddleware",
-              "StaticConfig.ToMiddleware",
-              "sanitizeURI"
+              "ProxyWithConfig",
+              "RateLimiter",
+              "RateLimiterWithConfig",
+              "Recover",
+              "RecoverWithConfig",
+              "RemoveTrailingSlash",
+              "RemoveTrailingSlashWithConfig",
+              "RequestID",
+              "RequestIDWithConfig",
+              "Rewrite",
+              "RewriteWithConfig",
+              "Secure",
+              "SecureWithConfig",
+              "Static",
+              "StaticWithConfig",
+              "WWWRedirect",
+              "WWWRedirectWithConfig"
             ]
           }
         ]
