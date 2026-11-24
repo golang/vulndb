@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7030",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-58262",
+    "GHSA-f9h7-4mmq-vgcq"
+  ],
+  "summary": "Klever Go counts bitmap padding bits toward BLS quorum, allowing blocks with insufficient signatures in github.com/klever-io/klever-go",
+  "details": "Klever Go counts bitmap padding bits toward BLS quorum, allowing blocks with insufficient signatures in github.com/klever-io/klever-go",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/klever-io/klever-go",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.7.20"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/klever-io/klever-go/core/process/headerCheck",
+            "symbols": [
+              "HeaderSigVerifier.VerifySignature",
+              "HeaderSigVerifier.verifyConsensusSize"
+            ]
+          },
+          {
+            "path": "github.com/klever-io/klever-go/crypto/signing/multisig",
+            "symbols": [
+              "blsMultiSigner.AggregateSigs",
+              "blsMultiSigner.Verify"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/klever-io/klever-go/security/advisories/GHSA-f9h7-4mmq-vgcq"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58262"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/klever-io/klever-go/commit/a11cb28e495e608d8034dbe83a91e89d0c68e0f7"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7030",
+    "review_status": "UNREVIEWED"
+  }
+}

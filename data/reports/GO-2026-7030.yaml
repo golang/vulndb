@@ -1,0 +1,31 @@
+id: GO-2026-7030
+modules:
+    - module: github.com/klever-io/klever-go
+      versions:
+        - fixed: 1.7.20
+      vulnerable_at: 1.7.19
+      packages:
+        - package: github.com/klever-io/klever-go/core/process/headerCheck
+          symbols:
+            - HeaderSigVerifier.verifyConsensusSize
+          derived_symbols:
+            - HeaderSigVerifier.VerifySignature
+        - package: github.com/klever-io/klever-go/crypto/signing/multisig
+          symbols:
+            - blsMultiSigner.AggregateSigs
+            - blsMultiSigner.Verify
+summary: |-
+    Klever Go counts bitmap padding bits toward BLS quorum, allowing blocks with
+    insufficient signatures in github.com/klever-io/klever-go
+cves:
+    - CVE-2026-58262
+ghsas:
+    - GHSA-f9h7-4mmq-vgcq
+references:
+    - advisory: https://github.com/klever-io/klever-go/security/advisories/GHSA-f9h7-4mmq-vgcq
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-58262
+    - fix: https://github.com/klever-io/klever-go/commit/a11cb28e495e608d8034dbe83a91e89d0c68e0f7
+source:
+    id: GHSA-f9h7-4mmq-vgcq
+    created: 2026-11-24T11:09:05.954389-05:00
+review_status: UNREVIEWED
