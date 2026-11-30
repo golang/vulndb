@@ -18,9 +18,12 @@ description: |-
     total-length field specifying fewer than eight payload bytes results in a
     negative DHCP length, causing a panic in buf.Consume due to a negative slice
     bound.
+ghsas:
+    - GHSA-jp3c-6v3g-mpxv
 credits:
     - Hsiu-Chi Tsai (@thc1006)
 references:
+    - advisory: https://github.com/advisories/GHSA-jp3c-6v3g-mpxv
     - fix: https://github.com/insomniacslk/dhcp/commit/c76316d4aa825673b208730779843d0711021e81
     - fix: https://github.com/insomniacslk/dhcp/pull/583
 source:
