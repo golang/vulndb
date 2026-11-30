@@ -3,12 +3,11 @@ modules:
     - module: github.com/gotify/server
       vulnerable_at: 1.2.1
     - module: github.com/gotify/server/v2
-      unsupported_versions:
-        - last_affected: 2.9.1
-      vulnerable_at: 2.9.1
-    - module: github.com/gotify/server/v3
       versions:
+        - fixed: 2.9.2-0.20260419172418-a8744482c668
+      non_go_versions:
         - fixed: 3.0.0
+      vulnerable_at: 2.9.1
 summary: 'Gotify: Insufficiently Protected Password Change endpoint in github.com/gotify/server'
 cves:
     - CVE-2026-102603
@@ -20,8 +19,6 @@ references:
     - fix: https://github.com/gotify/server/commit/a8744482c668e07a61798573ec8e17bd3f6009f9
     - fix: https://github.com/gotify/server/pull/952
     - web: https://github.com/gotify/server/releases/tag/v3.0.0
-notes:
-    - fix: 'github.com/gotify/server/v3: could not add vulnerable_at: could not find tagged version between introduced and fixed'
 source:
     id: GHSA-3hcj-9m7p-wwm9
     created: 2026-10-19T08:59:55.378608-04:00
