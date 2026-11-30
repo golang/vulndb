@@ -1,6 +1,8 @@
 id: GO-2026-5480
 modules:
     - module: github.com/portainer/portainer
+      versions:
+        - fixed: 0.6.1-0.20260414224108-b78504aa04a0
       non_go_versions:
         - introduced: 2.33.0
         - fixed: 2.33.8
@@ -8,7 +10,7 @@ modules:
         - fixed: 2.39.2
         - introduced: 2.40.0
         - fixed: 2.41.0
-      vulnerable_at: 0.10.1
+      vulnerable_at: 0.6.0
 summary: 'Portainer: JWT accepted in URL query leaks tokens to logs and referers in github.com/portainer/portainer'
 cves:
     - CVE-2026-44883
@@ -17,6 +19,7 @@ ghsas:
 references:
     - advisory: https://github.com/portainer/portainer/security/advisories/GHSA-jvp4-q659-95mj
     - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-44883
+    - fix: https://github.com/portainer/portainer/commit/b78504aa04a0e255acddab7e5266f91c5eeed25b
     - web: https://github.com/portainer/portainer/releases/tag/2.33.8
     - web: https://github.com/portainer/portainer/releases/tag/2.39.2
     - web: https://github.com/portainer/portainer/releases/tag/2.41.0

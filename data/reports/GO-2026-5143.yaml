@@ -1,6 +1,8 @@
 id: GO-2026-5143
 modules:
     - module: github.com/portainer/portainer
+      versions:
+        - fixed: 0.6.1-0.20260418042714-aef1d982c2eb
       non_go_versions:
         - introduced: 2.33.0
         - fixed: 2.33.8
@@ -8,7 +10,7 @@ modules:
         - fixed: 2.39.2
         - introduced: 2.40.0
         - fixed: 2.41.0
-      vulnerable_at: 0.10.1
+      vulnerable_at: 0.6.0
 summary: Portainer has an endpoint security bypass via Swarm service create/update in github.com/portainer/portainer
 cves:
     - CVE-2026-44849
@@ -17,6 +19,7 @@ ghsas:
 references:
     - advisory: https://github.com/portainer/portainer/security/advisories/GHSA-5fxq-qcf3-244w
     - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-44849
+    - fix: https://github.com/portainer/portainer/commit/aef1d982c2eb2d067cdb5acc27566959417e8559
     - web: https://github.com/portainer/portainer/releases/tag/2.33.8
     - web: https://github.com/portainer/portainer/releases/tag/2.39.2
     - web: https://github.com/portainer/portainer/releases/tag/2.41.0

@@ -1,10 +1,12 @@
 id: GO-2026-5505
 modules:
     - module: github.com/portainer/portainer
+      versions:
+        - fixed: 0.6.1-0.20260216154727-5769c0b98ef4
       non_go_versions:
         - introduced: 2.33.0
         - fixed: 2.33.8
-      vulnerable_at: 0.10.1
+      vulnerable_at: 0.6.0
 summary: |-
     Portainer's Kubernetes middleware continues after token validation failure,
     bypassing endpoint authorization in github.com/portainer/portainer
@@ -15,6 +17,7 @@ ghsas:
 references:
     - advisory: https://github.com/portainer/portainer/security/advisories/GHSA-mgq6-4x29-88r3
     - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-44882
+    - fix: https://github.com/portainer/portainer/commit/5769c0b98ef4471ac907929824cc5d453a3689b9
     - web: https://github.com/portainer/portainer/releases/tag/2.33.8
 source:
     id: GHSA-mgq6-4x29-88r3
