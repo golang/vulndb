@@ -1,0 +1,27 @@
+id: GO-2026-7034
+modules:
+    - module: github.com/cli/cli/v2
+      versions:
+        - introduced: 2.10.0
+        - fixed: 2.96.0
+      vulnerable_at: 2.95.0
+      packages:
+        - package: github.com/cli/cli/v2/internal/codespaces/rpc
+          symbols:
+            - invoker.StartJupyterServer
+summary: |-
+    GitHub CLI gh codespace jupyter may allow code execution via unvalidated URLs
+    from malicious Codespaces in github.com/cli/cli/v2
+cves:
+    - CVE-2026-59831
+ghsas:
+    - GHSA-8cg3-r6g9-fpg2
+references:
+    - advisory: https://github.com/cli/cli/security/advisories/GHSA-8cg3-r6g9-fpg2
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-59831
+    - fix: https://github.com/cli/cli/commit/b300f2ec7ec9dc9addc39b2ad88c54097ded7ca0
+    - web: https://github.com/cli/cli/releases/tag/v2.96.0
+source:
+    id: GHSA-8cg3-r6g9-fpg2
+    created: 2026-11-30T09:17:00.941173-05:00
+review_status: UNREVIEWED
