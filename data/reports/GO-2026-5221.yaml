@@ -1,23 +1,27 @@
 id: GO-2026-5221
 modules:
-    - module: github.com/patrickhener/goshs
-      vulnerable_at: 1.1.4
     - module: github.com/patrickhener/goshs/v2
       versions:
         - introduced: 2.0.0-beta.4
         - fixed: 2.0.0-beta.6
       vulnerable_at: 2.0.0-beta.5
+      packages:
+        - package: github.com/patrickhener/goshs/v2/httpserver
+          symbols:
+            - FileServer.handler
+          skip_fix: v2.0.0-beta.5 is not available on proxy
+      skip_lint: true
 summary: |-
-    goshs's public collaborator feed leaks .goshs ACL credentials and enables
-    unauthorized access in github.com/patrickhener/goshs
+    Public collaborator feed leaks .goshs ACL credentials in
+    github.com/patrickhener/goshs/v2
 cves:
     - CVE-2026-40885
 ghsas:
     - GHSA-7h3j-592v-jcrp
 references:
     - advisory: https://github.com/patrickhener/goshs/security/advisories/GHSA-7h3j-592v-jcrp
-    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-40885
+    - fix: https://github.com/patrickhener/goshs/commit/00765a7b559dfaa018f54c521d576828ed698ec8
 source:
     id: GHSA-7h3j-592v-jcrp
     created: 2026-06-25T02:01:21.695702503-04:00
-review_status: UNREVIEWED
+review_status: REVIEWED

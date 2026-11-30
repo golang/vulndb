@@ -7,26 +7,9 @@
     "CVE-2026-40883",
     "GHSA-jrq5-hg6x-j6g3"
   ],
-  "summary": "goshs has CSRF in state-changing GET routes enables authenticated file deletion and directory creation in github.com/patrickhener/goshs",
-  "details": "goshs has CSRF in state-changing GET routes enables authenticated file deletion and directory creation in github.com/patrickhener/goshs",
+  "summary": "CSRF in state-changing GET routes enables file deletion and directory creation in github.com/patrickhener/goshs/v2",
+  "details": "CSRF in state-changing GET routes enables file deletion and directory creation in github.com/patrickhener/goshs/v2",
   "affected": [
-    {
-      "package": {
-        "name": "github.com/patrickhener/goshs",
-        "ecosystem": "Go"
-      },
-      "ranges": [
-        {
-          "type": "SEMVER",
-          "events": [
-            {
-              "introduced": "0"
-            }
-          ]
-        }
-      ],
-      "ecosystem_specific": {}
-    },
     {
       "package": {
         "name": "github.com/patrickhener/goshs/v2",
@@ -45,7 +28,17 @@
           ]
         }
       ],
-      "ecosystem_specific": {}
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/patrickhener/goshs/v2/httpserver",
+            "symbols": [
+              "FileServer.earlyBreakParameters",
+              "FileServer.upload"
+            ]
+          }
+        ]
+      }
     }
   ],
   "references": [
@@ -54,12 +47,12 @@
       "url": "https://github.com/patrickhener/goshs/security/advisories/GHSA-jrq5-hg6x-j6g3"
     },
     {
-      "type": "ADVISORY",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-40883"
+      "type": "FIX",
+      "url": "https://github.com/patrickhener/goshs/commit/e3c3d37dc9a08eddd3cd0d7cea4a3f0a49e2b521"
     }
   ],
   "database_specific": {
     "url": "https://pkg.go.dev/vuln/GO-2026-5479",
-    "review_status": "UNREVIEWED"
+    "review_status": "REVIEWED"
   }
 }
