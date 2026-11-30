@@ -8,7 +8,7 @@
     "GHSA-p4r4-xvrq-gvmc"
   ],
   "summary": "Grafana Tempo has an Uncontrolled Resource Consumption issue in github.com/grafana/tempo",
-  "details": "Grafana Tempo has an Uncontrolled Resource Consumption issue in github.com/grafana/tempo.\n\nNOTE: The source advisory for this report contains additional versions that could not be automatically mapped to standard Go module versions.\n\n(If this is causing false-positive reports from vulnerability scanners, please suggest an edit to the report.)\n\nThe additional affected modules and versions are: github.com/grafana/tempo before v2.8.4, from v2.9.0 before v2.9.2, from v2.10.0 before v2.10.2.",
+  "details": "Grafana Tempo has an Uncontrolled Resource Consumption issue in github.com/grafana/tempo",
   "affected": [
     {
       "package": {
@@ -21,11 +21,22 @@
           "events": [
             {
               "introduced": "1.3.0"
+            },
+            {
+              "fixed": "1.5.1-0.20260220174128-650eb1985a07"
             }
           ]
         }
       ],
       "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/grafana/tempo/modules/frontend",
+            "symbols": [
+              "Config.RegisterFlagsAndApplyDefaults"
+            ]
+          }
+        ],
         "custom_ranges": [
           {
             "type": "ECOSYSTEM",
@@ -60,10 +71,6 @@
       "url": "https://github.com/advisories/GHSA-p4r4-xvrq-gvmc"
     },
     {
-      "type": "ADVISORY",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21728"
-    },
-    {
       "type": "FIX",
       "url": "https://github.com/grafana/tempo/commit/650eb1985a0776789c8564122990f588a742356f"
     },
@@ -86,6 +93,6 @@
   ],
   "database_specific": {
     "url": "https://pkg.go.dev/vuln/GO-2026-5528",
-    "review_status": "UNREVIEWED"
+    "review_status": "REVIEWED"
   }
 }

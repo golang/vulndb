@@ -8,7 +8,7 @@
     "GHSA-ffqx-q65f-36jf"
   ],
   "summary": "Grafana Tempo has Inadequate Encryption Strength in github.com/grafana/tempo",
-  "details": "Grafana Tempo has Inadequate Encryption Strength in github.com/grafana/tempo.\n\nNOTE: The source advisory for this report contains additional versions that could not be automatically mapped to standard Go module versions.\n\n(If this is causing false-positive reports from vulnerability scanners, please suggest an edit to the report.)\n\nThe additional affected modules and versions are: github.com/grafana/tempo before v2.10.3.",
+  "details": "Grafana Tempo has Inadequate Encryption Strength in github.com/grafana/tempo",
   "affected": [
     {
       "package": {
@@ -21,11 +21,26 @@
           "events": [
             {
               "introduced": "0"
+            },
+            {
+              "fixed": "1.5.1-0.20260317155232-bb8ca663db34"
             }
           ]
         }
       ],
       "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/grafana/tempo/tempodb/backend/s3",
+            "symbols": [
+              "Config.RegisterFlagsAndApplyDefaults",
+              "New",
+              "NewNoConfirm",
+              "NewVersionedReaderWriter",
+              "buildSSEConfig"
+            ]
+          }
+        ],
         "custom_ranges": [
           {
             "type": "ECOSYSTEM",
@@ -48,12 +63,12 @@
       "url": "https://github.com/advisories/GHSA-ffqx-q65f-36jf"
     },
     {
-      "type": "ADVISORY",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-28377"
+      "type": "FIX",
+      "url": "https://github.com/grafana/tempo/commit/bb8ca663db34a0980c9758b40d918fda3b4dbec3"
     },
     {
       "type": "FIX",
-      "url": "https://github.com/grafana/tempo/commit/bb8ca663db34a0980c9758b40d918fda3b4dbec3"
+      "url": "https://github.com/grafana/tempo/pull/6711"
     },
     {
       "type": "WEB",
@@ -66,6 +81,6 @@
   ],
   "database_specific": {
     "url": "https://pkg.go.dev/vuln/GO-2026-5359",
-    "review_status": "UNREVIEWED"
+    "review_status": "REVIEWED"
   }
 }
