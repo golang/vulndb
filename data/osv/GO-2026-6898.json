@@ -6,43 +6,9 @@
   "aliases": [
     "GHSA-mmq5-xm89-9pfg"
   ],
-  "summary": "imgproxy has unbounded memory allocation in ICO loader that allows unauthenticated memory-exhaustion DoS via crafted data_size field in github.com/imgproxy/imgproxy",
-  "details": "imgproxy has unbounded memory allocation in ICO loader that allows unauthenticated memory-exhaustion DoS via crafted data_size field in github.com/imgproxy/imgproxy",
+  "summary": "Unbounded memory allocation in ICO loader via crafted data_size field in github.com/imgproxy/imgproxy",
+  "details": "Unbounded memory allocation in ICO loader via crafted data_size field in github.com/imgproxy/imgproxy",
   "affected": [
-    {
-      "package": {
-        "name": "github.com/imgproxy/imgproxy",
-        "ecosystem": "Go"
-      },
-      "ranges": [
-        {
-          "type": "SEMVER",
-          "events": [
-            {
-              "introduced": "0"
-            }
-          ]
-        }
-      ],
-      "ecosystem_specific": {}
-    },
-    {
-      "package": {
-        "name": "github.com/imgproxy/imgproxy/v2",
-        "ecosystem": "Go"
-      },
-      "ranges": [
-        {
-          "type": "SEMVER",
-          "events": [
-            {
-              "introduced": "0"
-            }
-          ]
-        }
-      ],
-      "ecosystem_specific": {}
-    },
     {
       "package": {
         "name": "github.com/imgproxy/imgproxy/v3",
@@ -97,6 +63,6 @@
   ],
   "database_specific": {
     "url": "https://pkg.go.dev/vuln/GO-2026-6898",
-    "review_status": "UNREVIEWED"
+    "review_status": "REVIEWED"
   }
 }
