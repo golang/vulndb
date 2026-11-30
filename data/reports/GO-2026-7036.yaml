@@ -1,0 +1,27 @@
+id: GO-2026-7036
+modules:
+    - module: github.com/tinyauthapp/tinyauth
+      versions:
+        - introduced: 1.0.1-0.20260426141353-f3186571cc63
+        - fixed: 1.0.1-0.20260825140756-847d8325c70b
+      vulnerable_at: 1.0.1-0.20260822165805-be48d712ee4c
+      packages:
+        - package: github.com/tinyauthapp/tinyauth/internal/controller
+          symbols:
+            - ProxyController.getProxyContext
+summary: |-
+    Tinyauth: Nginx authentication bypass via spoofed X-Original-URL header in
+    github.com/tinyauthapp/tinyauth
+cves:
+    - CVE-2026-137182
+ghsas:
+    - GHSA-vx8c-f5hh-c8pf
+references:
+    - advisory: https://github.com/tinyauthapp/tinyauth/security/advisories/GHSA-vx8c-f5hh-c8pf
+    - fix: https://github.com/tinyauthapp/tinyauth/commit/847d8325c70b64775fdeaf61343c75fdac855009
+    - fix: https://github.com/tinyauthapp/tinyauth/pull/1089
+    - web: https://github.com/tinyauthapp/tinyauth/releases/tag/v5.2.0
+source:
+    id: GHSA-vx8c-f5hh-c8pf
+    created: 2026-11-30T14:18:11.811585-05:00
+review_status: UNREVIEWED

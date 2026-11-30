@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7036",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-137182",
+    "GHSA-vx8c-f5hh-c8pf"
+  ],
+  "summary": "Tinyauth: Nginx authentication bypass via spoofed X-Original-URL header in github.com/tinyauthapp/tinyauth",
+  "details": "Tinyauth: Nginx authentication bypass via spoofed X-Original-URL header in github.com/tinyauthapp/tinyauth",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/tinyauthapp/tinyauth",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "1.0.1-0.20260426141353-f3186571cc63"
+            },
+            {
+              "fixed": "1.0.1-0.20260825140756-847d8325c70b"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/tinyauthapp/tinyauth/internal/controller",
+            "symbols": [
+              "ProxyController.getProxyContext"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/tinyauthapp/tinyauth/security/advisories/GHSA-vx8c-f5hh-c8pf"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/tinyauthapp/tinyauth/commit/847d8325c70b64775fdeaf61343c75fdac855009"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/tinyauthapp/tinyauth/pull/1089"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/tinyauthapp/tinyauth/releases/tag/v5.2.0"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7036",
+    "review_status": "UNREVIEWED"
+  }
+}
