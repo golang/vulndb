@@ -1,0 +1,37 @@
+id: GO-2026-7032
+modules:
+    - module: go.etcd.io/etcd/server/v3
+      versions:
+        - fixed: 3.5.32
+        - introduced: 3.6.0-alpha.0
+        - fixed: 3.6.13
+      vulnerable_at: 3.6.12
+      packages:
+        - package: go.etcd.io/etcd/server/v3/embed
+          symbols:
+            - serveCtx.serve
+          derived_symbols:
+            - StartEtcd
+summary: |-
+    CRL enforcement bypass on gRPC listener when --listen-client-http-urls is
+    configured in go.etcd.io/etcd/server/v3
+cves:
+    - CVE-2026-59818
+ghsas:
+    - GHSA-3wh4-j44w-pg92
+references:
+    - advisory: https://github.com/etcd-io/etcd/security/advisories/GHSA-3wh4-j44w-pg92
+    - fix: https://github.com/etcd-io/etcd/commit/2308ce1578064641d4d67c40f0487309267d1bef
+    - fix: https://github.com/etcd-io/etcd/commit/24838af5a53dd0245adced920e42a9bf0e7a267f
+    - fix: https://github.com/etcd-io/etcd/commit/8221ae82bc25d4d55ca64382207b69be71038cbb
+    - web: https://github.com/etcd-io/etcd/blob/main/CHANGELOG/CHANGELOG-3.5.md#v3532-2026-07-01
+    - web: https://github.com/etcd-io/etcd/blob/main/CHANGELOG/CHANGELOG-3.6.md#v3613-2026-07-01
+    - web: https://github.com/etcd-io/etcd/pull/22007
+    - web: https://github.com/etcd-io/etcd/pull/22021
+    - web: https://github.com/etcd-io/etcd/pull/22025
+    - web: https://github.com/etcd-io/etcd/releases/tag/v3.5.32
+    - web: https://github.com/etcd-io/etcd/releases/tag/v3.6.13
+source:
+    id: GHSA-3wh4-j44w-pg92
+    created: 2026-11-30T09:17:13.711163-05:00
+review_status: REVIEWED

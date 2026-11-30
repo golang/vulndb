@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7032",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-59818",
+    "GHSA-3wh4-j44w-pg92"
+  ],
+  "summary": "CRL enforcement bypass on gRPC listener when --listen-client-http-urls is configured in go.etcd.io/etcd/server/v3",
+  "details": "CRL enforcement bypass on gRPC listener when --listen-client-http-urls is configured in go.etcd.io/etcd/server/v3",
+  "affected": [
+    {
+      "package": {
+        "name": "go.etcd.io/etcd/server/v3",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.5.32"
+            },
+            {
+              "introduced": "3.6.0-alpha.0"
+            },
+            {
+              "fixed": "3.6.13"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "go.etcd.io/etcd/server/v3/embed",
+            "symbols": [
+              "StartEtcd",
+              "serveCtx.serve"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/etcd-io/etcd/security/advisories/GHSA-3wh4-j44w-pg92"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/etcd-io/etcd/commit/2308ce1578064641d4d67c40f0487309267d1bef"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/etcd-io/etcd/commit/24838af5a53dd0245adced920e42a9bf0e7a267f"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/etcd-io/etcd/commit/8221ae82bc25d4d55ca64382207b69be71038cbb"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/etcd-io/etcd/blob/main/CHANGELOG/CHANGELOG-3.5.md#v3532-2026-07-01"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/etcd-io/etcd/blob/main/CHANGELOG/CHANGELOG-3.6.md#v3613-2026-07-01"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/etcd-io/etcd/pull/22007"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/etcd-io/etcd/pull/22021"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/etcd-io/etcd/pull/22025"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/etcd-io/etcd/releases/tag/v3.5.32"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/etcd-io/etcd/releases/tag/v3.6.13"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7032",
+    "review_status": "REVIEWED"
+  }
+}
