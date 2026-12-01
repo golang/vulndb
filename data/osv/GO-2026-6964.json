@@ -7,12 +7,12 @@
     "CVE-2026-102943",
     "GHSA-5m6c-38r8-5w76"
   ],
-  "summary": "Dagu MCP DAG specification read bypasses path containment and workspace isolation in github.com/dagu-org/dagu/v2",
-  "details": "Dagu MCP DAG specification read bypasses path containment and workspace isolation in github.com/dagu-org/dagu/v2",
+  "summary": "Dagu MCP DAG specification read bypasses path containment and workspace isolation in github.com/dagucloud/dagu",
+  "details": "Dagu MCP DAG specification read bypasses path containment and workspace isolation in github.com/dagucloud/dagu.\n\nNOTE: The source advisory for this report contains additional versions that could not be automatically mapped to standard Go module versions.\n\n(If this is causing false-positive reports from vulnerability scanners, please suggest an edit to the report.)\n\nThe additional affected modules and versions are: github.com/dagucloud/dagu before v2.11.0.",
   "affected": [
     {
       "package": {
-        "name": "github.com/dagu-org/dagu/v2",
+        "name": "github.com/dagucloud/dagu",
         "ecosystem": "Go"
       },
       "ranges": [
@@ -23,12 +23,26 @@
               "introduced": "0"
             },
             {
-              "fixed": "2.11.0"
+              "fixed": "1.30.4-0.20260725034736-c15c5406bb7b"
             }
           ]
         }
       ],
-      "ecosystem_specific": {}
+      "ecosystem_specific": {
+        "custom_ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "2.11.0"
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "references": [

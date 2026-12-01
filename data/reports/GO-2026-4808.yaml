@@ -4,11 +4,12 @@ modules:
       vulnerable_at: 2.3.8+incompatible
     - module: go.etcd.io/etcd/v3
       versions:
-        - fixed: 3.4.42
         - introduced: 3.5.0-alpha.0
         - fixed: 3.5.28
         - introduced: 3.6.0-alpha.0
         - fixed: 3.6.9
+      non_go_versions:
+        - fixed: 3.4.42
       vulnerable_at: 3.6.8
 summary: Nested etcd transactions bypass RBAC authorization checks in go.etcd.io/etcd
 cves:
