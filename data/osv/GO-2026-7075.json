@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7075",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-6ppq-9x26-5r92"
+  ],
+  "summary": "OTS Expire override allows creation of non-expiring secrets despite configured maximum TTL in github.com/Luzifer/ots",
+  "details": "OTS Expire override allows creation of non-expiring secrets despite configured maximum TTL in github.com/Luzifer/ots",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/Luzifer/ots",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.21.8"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {}
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/Luzifer/ots/security/advisories/GHSA-6ppq-9x26-5r92"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/Luzifer/ots/commit/035019e443819919190a0c1e4cd96e2ff33aa754"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Luzifer/ots/releases#release-v1.21.8"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7075",
+    "review_status": "UNREVIEWED"
+  }
+}

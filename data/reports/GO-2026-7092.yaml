@@ -1,0 +1,26 @@
+id: GO-2026-7092
+modules:
+    - module: istio.io/istio
+      versions:
+        - introduced: 0.0.0-20260112152740-3af7534ca9a9
+        - fixed: 0.0.0-20261202212950-4c5fb90c6cb8
+      vulnerable_at: 0.0.0-20261202191158-a07a301441fc
+summary: |-
+    Istio: Workload identity impersonation via a mis-encoded SAN when using an
+    external certificate signer in istio.io/istio
+cves:
+    - CVE-2026-145366
+ghsas:
+    - GHSA-jjv7-h974-mjch
+references:
+    - advisory: https://github.com/istio/istio/security/advisories/GHSA-jjv7-h974-mjch
+    - fix: https://github.com/istio/istio/commit/6e4ddf6a3be305a4962b044d44ed496ac9c8f6c5
+    - fix: https://github.com/istio/istio/commit/6f9191f841d3a4c5514590db09c3eab33cddf4d5
+    - fix: https://github.com/istio/istio/commit/bb2b5b93fe0eb525c307b4f62fa98a01bc4dfd39
+    - web: https://github.com/istio/istio/releases/tag/1.30.9
+    - web: https://github.com/istio/istio/releases/tag/1.31.5
+    - web: https://github.com/istio/istio/releases/tag/1.32.1
+source:
+    id: GHSA-jjv7-h974-mjch
+    created: 2026-12-07T09:45:38.694559-05:00
+review_status: UNREVIEWED

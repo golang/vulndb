@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7067",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-92542",
+    "GHSA-6m9p-4h64-m6vh"
+  ],
+  "summary": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks in github.com/docker/docker",
+  "details": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks in github.com/docker/docker",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/docker/docker",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "25.0.19-0.20260930191804-250d0dd1b699+incompatible"
+            },
+            {
+              "introduced": "26.0.0-rc1+incompatible"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {}
+    },
+    {
+      "package": {
+        "name": "github.com/moby/moby",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "25.0.19-0.20260930191804-250d0dd1b699+incompatible"
+            },
+            {
+              "introduced": "26.0.0-rc1+incompatible"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {}
+    },
+    {
+      "package": {
+        "name": "github.com/moby/moby/v2",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.0.0-beta.25"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {}
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/moby/moby/security/advisories/GHSA-6m9p-4h64-m6vh"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-92542"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/moby/moby/commit/1150173bb7e8c76866125aafe107eb3135e8e6eb"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/moby/moby/commit/250d0dd1b69942c9aa05fddd851414d1824c0534"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/moby/moby/commit/7661845b294b7dc0dcfda5b755cd99a65ef511b8"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/moby/moby/releases/tag/docker-v29.8.2"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7067",
+    "review_status": "UNREVIEWED"
+  }
+}

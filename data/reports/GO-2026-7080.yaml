@@ -1,0 +1,28 @@
+id: GO-2026-7080
+modules:
+    - module: istio.io/istio
+      versions:
+        - introduced: 0.0.0-20260112152740-3af7534ca9a9
+        - fixed: 0.0.0-20261107225448-c8e9b6aa7312
+      vulnerable_at: 0.0.0-20261107225437-4f9c89717ca8
+summary: |-
+    Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster
+    istiod in istio.io/istio
+cves:
+    - CVE-2026-145237
+ghsas:
+    - GHSA-gf6w-6mxv-5fj4
+references:
+    - advisory: https://github.com/istio/istio/security/advisories/GHSA-gf6w-6mxv-5fj4
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-145237
+    - fix: https://github.com/istio/istio/commit/155f2a6592ca95e9c40336edca3f6a58876e0910
+    - fix: https://github.com/istio/istio/commit/a7e01cecad4512069247599ac42ace7a3b1d758a
+    - fix: https://github.com/istio/istio/commit/bd397185d6637629da2d0231a467760cc1d81814
+    - fix: https://github.com/istio/istio/commit/c8e9b6aa73127501363e117ef5deb94883f4a4a8
+    - web: https://github.com/istio/istio/releases/tag/1.30.8
+    - web: https://github.com/istio/istio/releases/tag/1.31.4
+    - web: https://github.com/istio/istio/releases/tag/1.32.0
+source:
+    id: GHSA-gf6w-6mxv-5fj4
+    created: 2026-12-07T09:47:39.912678-05:00
+review_status: UNREVIEWED

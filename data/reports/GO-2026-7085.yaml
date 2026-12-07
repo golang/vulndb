@@ -1,0 +1,28 @@
+id: GO-2026-7085
+modules:
+    - module: istio.io/istio
+      versions:
+        - introduced: 0.0.0-20260112152740-3af7534ca9a9
+        - fixed: 0.0.0-20261106204328-1c37c1e13cf2
+      vulnerable_at: 0.0.0-20261104183325-d9fa8b0cb2f6
+summary: |-
+    Istio: istiod crash (DoS) via istio.io/debug XDS request with a malformed
+    resource name in istio.io/istio
+cves:
+    - CVE-2026-145238
+ghsas:
+    - GHSA-635j-qv98-9275
+references:
+    - advisory: https://github.com/istio/istio/security/advisories/GHSA-635j-qv98-9275
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-145238
+    - fix: https://github.com/istio/istio/commit/01210af6e0ce7b59abed5a5423a9956d76cd8544
+    - fix: https://github.com/istio/istio/commit/1c37c1e13cf2b7d9b47cfd3cbe76fced2ec9d411
+    - fix: https://github.com/istio/istio/commit/90e57800ee6c5d653f2d87db960492b76b72e7da
+    - fix: https://github.com/istio/istio/commit/a079f649cbcb984cd8d9330699e165b89ff1f6a1
+    - web: https://github.com/istio/istio/releases/tag/1.30.8
+    - web: https://github.com/istio/istio/releases/tag/1.31.4
+    - web: https://github.com/istio/istio/releases/tag/1.32.0
+source:
+    id: GHSA-635j-qv98-9275
+    created: 2026-12-07T09:46:45.481912-05:00
+review_status: UNREVIEWED

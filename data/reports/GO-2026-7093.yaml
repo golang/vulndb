@@ -1,0 +1,24 @@
+id: GO-2026-7093
+modules:
+    - module: istio.io/istio
+      versions:
+        - introduced: 0.0.0-20260112152740-3af7534ca9a9
+        - fixed: 0.0.0-20261203004201-f36614deb086
+      vulnerable_at: 0.0.0-20261203004151-e22a6713da06
+summary: 'Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type in istio.io/istio'
+cves:
+    - CVE-2026-145368
+ghsas:
+    - GHSA-r567-vfff-9c27
+references:
+    - advisory: https://github.com/istio/istio/security/advisories/GHSA-r567-vfff-9c27
+    - fix: https://github.com/istio/istio/commit/6db50ef5c57f93e0d4bbae9012fe0be2b94308c3
+    - fix: https://github.com/istio/istio/commit/8356c6fd86d082b23564d906a394041cb08eb847
+    - fix: https://github.com/istio/istio/commit/c57599b1da59a608da1c602d24a96140e02363b3
+    - web: https://github.com/istio/istio/releases/tag/1.30.9
+    - web: https://github.com/istio/istio/releases/tag/1.31.5
+    - web: https://github.com/istio/istio/releases/tag/1.32.1
+source:
+    id: GHSA-r567-vfff-9c27
+    created: 2026-12-07T09:45:31.949112-05:00
+review_status: UNREVIEWED

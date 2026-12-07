@@ -1,0 +1,22 @@
+id: GO-2026-7055
+modules:
+    - module: github.com/ckotzbauer/vulnerability-operator
+      versions:
+        - fixed: 0.0.0-20260703063738-b083ab0146e7
+      vulnerable_at: 0.0.0-20260630092756-af4e3a636854
+summary: |-
+    vulnerability-operator IDOR exposes vulnerability reports via unauthenticated
+    Report Handler in github.com/ckotzbauer/vulnerability-operator
+cves:
+    - CVE-2026-64858
+ghsas:
+    - GHSA-6v6c-4cxg-cc93
+references:
+    - advisory: https://github.com/ckotzbauer/vulnerability-operator/security/advisories/GHSA-6v6c-4cxg-cc93
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-64858
+    - fix: https://github.com/ckotzbauer/vulnerability-operator/commit/b083ab0146e7fb301be6b5a4bc917b5e5fad6eae
+    - web: https://github.com/ckotzbauer/vulnerability-operator/releases/tag/0.28.16
+source:
+    id: GHSA-6v6c-4cxg-cc93
+    created: 2026-12-07T09:51:26.209916-05:00
+review_status: UNREVIEWED

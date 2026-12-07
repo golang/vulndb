@@ -1,0 +1,24 @@
+id: GO-2026-7087
+modules:
+    - module: istio.io/istio
+      versions:
+        - introduced: 0.0.0-20260112152740-3af7534ca9a9
+        - fixed: 0.0.0-20261202224451-323fcd3afbb9
+      vulnerable_at: 0.0.0-20261202212950-4c5fb90c6cb8
+summary: 'Istio: Control-plane DoS via unbounded JWKS fetch in `RequestAuthentication` in istio.io/istio'
+cves:
+    - CVE-2026-145370
+ghsas:
+    - GHSA-7vw6-2xxx-fch6
+references:
+    - advisory: https://github.com/istio/istio/security/advisories/GHSA-7vw6-2xxx-fch6
+    - fix: https://github.com/istio/istio/commit/3a80c2e020ce5ba8c096423e78a4e59ed5b20101
+    - fix: https://github.com/istio/istio/commit/8abc60d84f03f4d0087dca74b9835a2c25bac747
+    - fix: https://github.com/istio/istio/commit/c1bbe7a88404e66a3761a735815515bac6588704
+    - web: https://github.com/istio/istio/releases/tag/1.30.9
+    - web: https://github.com/istio/istio/releases/tag/1.31.5
+    - web: https://github.com/istio/istio/releases/tag/1.32.1
+source:
+    id: GHSA-7vw6-2xxx-fch6
+    created: 2026-12-07T09:46:28.030127-05:00
+review_status: UNREVIEWED

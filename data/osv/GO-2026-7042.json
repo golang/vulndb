@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7042",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-hrpp-p4fc-wwf8"
+  ],
+  "summary": "Traefik: ForwardAuth authentication-server connection reuse allows cross-client NTLM/Negotiate impersonation in github.com/traefik/traefik",
+  "details": "Traefik: ForwardAuth authentication-server connection reuse allows cross-client NTLM/Negotiate impersonation in github.com/traefik/traefik",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/traefik/traefik/v2",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.11.60"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {}
+    },
+    {
+      "package": {
+        "name": "github.com/traefik/traefik/v3",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.7.16"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {}
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/traefik/traefik/security/advisories/GHSA-hrpp-p4fc-wwf8"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/traefik/traefik/commit/02b9251f806c47d5df5e3b9c52e008faf8d25d2f"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/traefik/traefik/commit/a0fe11b04a91d183d7c0e1da2ad3340927d9f0de"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/traefik/traefik/pull/14084"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/traefik/traefik/pull/14091"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/traefik/traefik/releases/tag/v2.11.60"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/traefik/traefik/releases/tag/v3.7.16"
+    },
+    {
+      "type": "WEB",
+      "url": "https://www.vulncheck.com/advisories/traefik-before-2.11.60-and-3.7.16-forwardauth-ntlm-negotiate-identity-leak"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7042",
+    "review_status": "UNREVIEWED"
+  }
+}

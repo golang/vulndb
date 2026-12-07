@@ -1,0 +1,21 @@
+id: GO-2026-7073
+modules:
+    - module: github.com/clidey/whodb/core
+      versions:
+        - introduced: 0.0.0-20250216100606-65ab5cd3ca8f
+        - fixed: 0.0.0-20260929145727-cf6828f1a57f
+      vulnerable_at: 0.0.0-20260929141620-d325b1833f5c
+summary: 'WhoDB: Unauthenticated host file read through forged profile trust in github.com/clidey/whodb/core'
+cves:
+    - CVE-2026-142651
+ghsas:
+    - GHSA-2mwr-p8j5-rm33
+references:
+    - advisory: https://github.com/clidey/whodb/security/advisories/GHSA-2mwr-p8j5-rm33
+    - fix: https://github.com/clidey/whodb/commit/06d0670caeffee82bef5b1c9721ae1ccc39cbbcd
+    - fix: https://github.com/clidey/whodb/commit/cf6828f1a57fda2ef7889a9e755cc2dffc4b3516
+    - web: https://github.com/clidey/whodb/releases/tag/0.134.0
+source:
+    id: GHSA-2mwr-p8j5-rm33
+    created: 2026-12-07T09:48:52.786069-05:00
+review_status: UNREVIEWED

@@ -1,0 +1,28 @@
+id: GO-2026-7042
+modules:
+    - module: github.com/traefik/traefik/v2
+      versions:
+        - fixed: 2.11.60
+      vulnerable_at: 2.11.59
+    - module: github.com/traefik/traefik/v3
+      versions:
+        - fixed: 3.7.16
+      vulnerable_at: 3.7.15
+summary: |-
+    Traefik: ForwardAuth authentication-server connection reuse allows cross-client
+    NTLM/Negotiate impersonation in github.com/traefik/traefik
+ghsas:
+    - GHSA-hrpp-p4fc-wwf8
+references:
+    - advisory: https://github.com/traefik/traefik/security/advisories/GHSA-hrpp-p4fc-wwf8
+    - fix: https://github.com/traefik/traefik/commit/02b9251f806c47d5df5e3b9c52e008faf8d25d2f
+    - fix: https://github.com/traefik/traefik/commit/a0fe11b04a91d183d7c0e1da2ad3340927d9f0de
+    - fix: https://github.com/traefik/traefik/pull/14084
+    - fix: https://github.com/traefik/traefik/pull/14091
+    - web: https://github.com/traefik/traefik/releases/tag/v2.11.60
+    - web: https://github.com/traefik/traefik/releases/tag/v3.7.16
+    - web: https://www.vulncheck.com/advisories/traefik-before-2.11.60-and-3.7.16-forwardauth-ntlm-negotiate-identity-leak
+source:
+    id: GHSA-hrpp-p4fc-wwf8
+    created: 2026-12-07T09:52:44.965461-05:00
+review_status: UNREVIEWED

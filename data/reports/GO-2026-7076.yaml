@@ -1,0 +1,19 @@
+id: GO-2026-7076
+modules:
+    - module: github.com/Luzifer/ots
+      versions:
+        - fixed: 1.21.8
+      vulnerable_at: 1.21.7
+summary: |-
+    OTS Redis storage backend allows non-atomic one-time secret retrieval under
+    concurrent requests in github.com/Luzifer/ots
+ghsas:
+    - GHSA-92r4-rpw3-7cwm
+references:
+    - advisory: https://github.com/Luzifer/ots/security/advisories/GHSA-92r4-rpw3-7cwm
+    - fix: https://github.com/Luzifer/ots/commit/035019e443819919190a0c1e4cd96e2ff33aa754
+    - web: https://github.com/Luzifer/ots/releases#release-v1.21.8
+source:
+    id: GHSA-92r4-rpw3-7cwm
+    created: 2026-12-07T09:48:13.388182-05:00
+review_status: UNREVIEWED

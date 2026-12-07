@@ -1,0 +1,25 @@
+id: GO-2026-7094
+modules:
+    - module: istio.io/istio
+      versions:
+        - introduced: 0.0.0-20260112152740-3af7534ca9a9
+        - fixed: 0.0.0-20261106211527-30de921835cb
+      vulnerable_at: 0.0.0-20261106204328-1c37c1e13cf2
+summary: 'Istio: Ambient mode mTLS bypass via PeerAuthentication bug in istio.io/istio'
+cves:
+    - CVE-2026-145364
+ghsas:
+    - GHSA-rr2c-p22p-6r9r
+references:
+    - advisory: https://github.com/istio/istio/security/advisories/GHSA-rr2c-p22p-6r9r
+    - fix: https://github.com/istio/istio/commit/03a427bc69a4621d2e6006c0f18bc873a6d23d3a
+    - fix: https://github.com/istio/istio/commit/30de921835cb2e1ca5ae4538cccc7b4f2beeaa29
+    - fix: https://github.com/istio/istio/commit/33369baf78eb3219f712fe48e8074f90d51f0202
+    - fix: https://github.com/istio/istio/commit/7bc0eb20bc839d467968b426d73e42dd7addaba3
+    - web: https://github.com/istio/istio/releases/tag/1.30.8
+    - web: https://github.com/istio/istio/releases/tag/1.31.4
+    - web: https://github.com/istio/istio/releases/tag/1.32.0
+source:
+    id: GHSA-rr2c-p22p-6r9r
+    created: 2026-12-07T09:45:21.956798-05:00
+review_status: UNREVIEWED

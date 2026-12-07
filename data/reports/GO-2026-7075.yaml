@@ -1,0 +1,19 @@
+id: GO-2026-7075
+modules:
+    - module: github.com/Luzifer/ots
+      versions:
+        - fixed: 1.21.8
+      vulnerable_at: 1.21.7
+summary: |-
+    OTS Expire override allows creation of non-expiring secrets despite configured
+    maximum TTL in github.com/Luzifer/ots
+ghsas:
+    - GHSA-6ppq-9x26-5r92
+references:
+    - advisory: https://github.com/Luzifer/ots/security/advisories/GHSA-6ppq-9x26-5r92
+    - fix: https://github.com/Luzifer/ots/commit/035019e443819919190a0c1e4cd96e2ff33aa754
+    - web: https://github.com/Luzifer/ots/releases#release-v1.21.8
+source:
+    id: GHSA-6ppq-9x26-5r92
+    created: 2026-12-07T09:48:17.187829-05:00
+review_status: UNREVIEWED

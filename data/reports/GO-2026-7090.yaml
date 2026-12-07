@@ -1,0 +1,28 @@
+id: GO-2026-7090
+modules:
+    - module: istio.io/istio
+      versions:
+        - introduced: 0.0.0-20260112152740-3af7534ca9a9
+        - fixed: 0.0.0-20261107053927-dd6f272a9f0d
+      vulnerable_at: 0.0.0-20261106211527-30de921835cb
+summary: |-
+    Istio: Sidecar TPROXY mode: mTLS/AuthorizationPolicy bypass via stale conntrack
+    entry in istio.io/istio
+cves:
+    - CVE-2026-145240
+ghsas:
+    - GHSA-cxwg-46mx-q8hf
+references:
+    - advisory: https://github.com/istio/istio/security/advisories/GHSA-cxwg-46mx-q8hf
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-145240
+    - fix: https://github.com/istio/istio/commit/2c421b93f73e4c4dad2257ef012b0eb8096ec3cd
+    - fix: https://github.com/istio/istio/commit/84087332129a734b612f6ef5ec916eeeb02c6715
+    - fix: https://github.com/istio/istio/commit/dd6f272a9f0d5cbfe6edd36365def9d0f2bba5ed
+    - fix: https://github.com/istio/istio/commit/e0882256f1841ebe6567c15cc74504e41384605b
+    - web: https://github.com/istio/istio/releases/tag/1.30.8
+    - web: https://github.com/istio/istio/releases/tag/1.31.4
+    - web: https://github.com/istio/istio/releases/tag/1.32.0
+source:
+    id: GHSA-cxwg-46mx-q8hf
+    created: 2026-12-07T09:45:54.626997-05:00
+review_status: UNREVIEWED

@@ -1,0 +1,24 @@
+id: GO-2026-7088
+modules:
+    - module: istio.io/istio
+      versions:
+        - introduced: 0.0.0-20260112152740-3af7534ca9a9
+        - fixed: 0.0.0-20261202224500-02f27003a69d
+      vulnerable_at: 0.0.0-20261202224451-323fcd3afbb9
+summary: Istio Gateway can bypass strict gateway merging via internal annotations in istio.io/istio
+cves:
+    - CVE-2026-145369
+ghsas:
+    - GHSA-94hp-7c48-x2x3
+references:
+    - advisory: https://github.com/istio/istio/security/advisories/GHSA-94hp-7c48-x2x3
+    - fix: https://github.com/istio/istio/commit/a0bd9d69102cb809a3194a72e47b54c48cfe7415
+    - fix: https://github.com/istio/istio/commit/a39d6201f3681676338ccc3856a4d564e2b40152
+    - fix: https://github.com/istio/istio/commit/f7006dd7b0ef50aabf1b0ccb86505340f52a8257
+    - web: https://github.com/istio/istio/releases/tag/1.30.9
+    - web: https://github.com/istio/istio/releases/tag/1.31.5
+    - web: https://github.com/istio/istio/releases/tag/1.32.1
+source:
+    id: GHSA-94hp-7c48-x2x3
+    created: 2026-12-07T09:46:19.680116-05:00
+review_status: UNREVIEWED

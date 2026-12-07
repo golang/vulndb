@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7089",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-145239",
+    "GHSA-9gqj-583v-mpqp"
+  ],
+  "summary": "Istio: AuthorizationPolicy ipBlocks, notIpBlocks and source.ip not enforced on waypoints and sidecar HBONE inbound in istio.io/istio",
+  "details": "Istio: AuthorizationPolicy ipBlocks, notIpBlocks and source.ip not enforced on waypoints and sidecar HBONE inbound in istio.io/istio",
+  "affected": [
+    {
+      "package": {
+        "name": "istio.io/istio",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.0.0-20260112152740-3af7534ca9a9"
+            },
+            {
+              "fixed": "0.0.0-20261104183325-d9fa8b0cb2f6"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {}
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/istio/istio/security/advisories/GHSA-9gqj-583v-mpqp"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145239"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/istio/istio/commit/6a20e06275da959a4d06ffbcc8260e5891d0143c"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/istio/istio/commit/9dbea67dd920f0d52ae3d1acb865c750375086bb"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/istio/istio/commit/d06f9cb29e319153d6806474405032bbbfd99561"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/istio/istio/commit/d9fa8b0cb2f652579659bde1ebcf7b3bdf013471"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/istio/istio/issues/62522"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/istio/istio/pull/62558"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/istio/istio/pull/62636"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/istio/istio/pull/62644"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/istio/istio/pull/62645"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/istio/istio/releases/tag/1.30.8"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/istio/istio/releases/tag/1.31.4"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/istio/istio/releases/tag/1.32.0"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7089",
+    "review_status": "UNREVIEWED"
+  }
+}

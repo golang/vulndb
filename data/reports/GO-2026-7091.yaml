@@ -1,0 +1,26 @@
+id: GO-2026-7091
+modules:
+    - module: istio.io/istio
+      versions:
+        - introduced: 0.0.0-20260112152740-3af7534ca9a9
+        - fixed: 0.0.0-20261203004151-e22a6713da06
+      vulnerable_at: 0.0.0-20261202224500-02f27003a69d
+summary: |-
+    Istio: istiod crash (DoS) via an endpointless DNS ServiceEntry attached to a
+    waypoint in istio.io/istio
+cves:
+    - CVE-2026-145371
+ghsas:
+    - GHSA-g435-phf9-7g5m
+references:
+    - advisory: https://github.com/istio/istio/security/advisories/GHSA-g435-phf9-7g5m
+    - fix: https://github.com/istio/istio/commit/6b287ae54b044448ccbb4d2c045f959021b56e17
+    - fix: https://github.com/istio/istio/commit/b9ef120222c5c97a117382bc999900323727f25b
+    - fix: https://github.com/istio/istio/commit/bc80e3c2eb672352541197081f7609aa9b854b12
+    - web: https://github.com/istio/istio/releases/tag/1.30.9
+    - web: https://github.com/istio/istio/releases/tag/1.31.5
+    - web: https://github.com/istio/istio/releases/tag/1.32.1
+source:
+    id: GHSA-g435-phf9-7g5m
+    created: 2026-12-07T09:45:47.082211-05:00
+review_status: UNREVIEWED

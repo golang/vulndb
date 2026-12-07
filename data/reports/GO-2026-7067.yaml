@@ -1,0 +1,38 @@
+id: GO-2026-7067
+modules:
+    - module: github.com/docker/docker
+      versions:
+        - fixed: 25.0.19-0.20260930191804-250d0dd1b699+incompatible
+        - introduced: 26.0.0-rc1+incompatible
+      unsupported_versions:
+        - last_affected: 28.5.2
+      vulnerable_at: 28.5.2+incompatible
+    - module: github.com/moby/moby
+      versions:
+        - fixed: 25.0.19-0.20260930191804-250d0dd1b699+incompatible
+        - introduced: 26.0.0-rc1+incompatible
+      unsupported_versions:
+        - last_affected: 28.5.2
+      vulnerable_at: 28.5.2+incompatible
+    - module: github.com/moby/moby/v2
+      versions:
+        - fixed: 2.0.0-beta.25
+      vulnerable_at: 2.0.0-beta.24
+summary: |-
+    Moby allows unprivileged local users to inject frames into encrypted Swarm
+    overlay networks in github.com/docker/docker
+cves:
+    - CVE-2026-92542
+ghsas:
+    - GHSA-6m9p-4h64-m6vh
+references:
+    - advisory: https://github.com/moby/moby/security/advisories/GHSA-6m9p-4h64-m6vh
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-92542
+    - fix: https://github.com/moby/moby/commit/1150173bb7e8c76866125aafe107eb3135e8e6eb
+    - fix: https://github.com/moby/moby/commit/250d0dd1b69942c9aa05fddd851414d1824c0534
+    - fix: https://github.com/moby/moby/commit/7661845b294b7dc0dcfda5b755cd99a65ef511b8
+    - web: https://github.com/moby/moby/releases/tag/docker-v29.8.2
+source:
+    id: GHSA-6m9p-4h64-m6vh
+    created: 2026-12-07T09:49:38.356818-05:00
+review_status: UNREVIEWED

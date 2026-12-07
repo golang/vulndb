@@ -1,0 +1,36 @@
+id: GO-2026-7078
+modules:
+    - module: istio.io/istio
+      versions:
+        - introduced: 0.0.0-20251015190908-65bd03319f07
+        - fixed: 0.0.0-20261019151659-6b4910717df4
+      vulnerable_at: 0.0.0-20261019101059-ed388c1d169b
+summary: |-
+    Istio: istiod crash (DoS) when a ServiceEntry claims an IP-addressed waypoint's
+    address in istio.io/istio
+cves:
+    - CVE-2026-144420
+ghsas:
+    - GHSA-7p2q-4xvg-vxc6
+references:
+    - advisory: https://github.com/istio/istio/security/advisories/GHSA-7p2q-4xvg-vxc6
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-144420
+    - fix: https://github.com/istio/istio/commit/03c28ba9d1e6e232ee9be04a194a8b661a5c4fbb
+    - fix: https://github.com/istio/istio/commit/23fd872995a9faef6aa63f78a478d16f2800ccdd
+    - fix: https://github.com/istio/istio/commit/609ed70577bb9fd3d75ef99829cd1a8a5fe91270
+    - fix: https://github.com/istio/istio/commit/6b4910717df4b01be13cf9cc56c96c7c9224b9db
+    - fix: https://github.com/istio/istio/commit/7c4fb4f7e1057bc5a5d14a29dea7420618f3b78b
+    - web: https://github.com/istio/istio/pull/62288
+    - web: https://github.com/istio/istio/pull/62290
+    - web: https://github.com/istio/istio/pull/62292
+    - web: https://github.com/istio/istio/pull/62310
+    - web: https://github.com/istio/istio/pull/62315
+    - web: https://github.com/istio/istio/releases/tag/1.29.9
+    - web: https://github.com/istio/istio/releases/tag/1.30.6
+    - web: https://github.com/istio/istio/releases/tag/1.31.2
+    - web: https://github.com/istio/istio/releases/tag/1.32.0
+    - web: https://istio.io/latest/news/security/istio-security-2026-007
+source:
+    id: GHSA-7p2q-4xvg-vxc6
+    created: 2026-12-07T09:47:59.121937-05:00
+review_status: UNREVIEWED

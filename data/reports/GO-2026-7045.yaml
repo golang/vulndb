@@ -1,0 +1,22 @@
+id: GO-2026-7045
+modules:
+    - module: github.com/google/go-eventlog
+      versions:
+        - fixed: 0.0.3-0.20261001001437-1991f15bc4b0
+      vulnerable_at: 0.0.2
+summary: 'Go Event Log: Denial of service through unknown event types in github.com/google/go-eventlog'
+ghsas:
+    - GHSA-q8r2-h7c5-29vp
+references:
+    - advisory: https://github.com/advisories/GHSA-q8r2-h7c5-29vp
+    - fix: https://github.com/google/go-eventlog/commit/1991f15bc4b01cffc4e329e9e532c1ae930ae5aa
+    - fix: https://github.com/google/go-eventlog/commit/b0628052fd1b55164cbaec071b0fb83d379a40f2
+    - fix: https://github.com/google/go-eventlog/pull/31
+    - fix: https://github.com/google/go-eventlog/pull/39
+    - web: https://bschaatsbergen.com/posts/attacking-rats-verifiers-through-the-tcg-event-log
+    - web: https://github.com/golang/vulndb/issues/6893
+    - web: https://github.com/google/go-eventlog/releases/tag/v0.0.3
+source:
+    id: GHSA-q8r2-h7c5-29vp
+    created: 2026-12-07T09:52:29.456867-05:00
+review_status: UNREVIEWED
