@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7077",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-2cq8-f6vp-3rjq"
+  ],
+  "summary": "Data race on Request.Method allows server crash via pipelined OPEN and READ/WRITE in github.com/pkg/sftp",
+  "details": "RequestServer registers a new handle in openRequests before Request.open or Request.opendir initializes Request.Method. An authenticated client that pipelines an OPEN or OPENDIR request followed by a READ or WRITE on the next sequential handle can trigger a data race on Request.Method, leading to a nil-pointer dereference panic that terminates the server process.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/pkg/sftp",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.13.13"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/pkg/sftp",
+            "symbols": [
+              "RequestServer.Serve",
+              "RequestServer.packetWorker",
+              "Server.Serve"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/pkg/sftp/security/advisories/GHSA-2cq8-f6vp-3rjq"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/pkg/sftp/commit/a50f34632f46e16d34d6de9f83fb6a747c338eb7"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/pkg/sftp/releases/tag/v1.13.13"
+    }
+  ],
+  "credits": [
+    {
+      "name": "ZsombiiHUN"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7077",
+    "review_status": "REVIEWED"
+  }
+}

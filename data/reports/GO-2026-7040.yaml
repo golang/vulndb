@@ -1,0 +1,59 @@
+id: GO-2026-7040
+modules:
+    - module: github.com/pion/dtls/v2
+      versions:
+        - introduced: 2.0.0
+      vulnerable_at: 2.2.12
+      packages:
+        - package: github.com/pion/dtls/v2
+          symbols:
+            - verifyCertificateVerify
+            - generateKeySignature
+            - verifyKeySignature
+            - generateCertificateVerify
+          derived_symbols:
+            - Client
+            - ClientWithContext
+            - Dial
+            - DialWithContext
+            - Resume
+            - Server
+            - ServerWithContext
+            - handshakeFSM.Run
+            - listener.Accept
+    - module: github.com/pion/dtls/v3
+      versions:
+        - introduced: 3.0.0
+        - fixed: 3.1.13
+      vulnerable_at: 3.1.12
+      packages:
+        - package: github.com/pion/dtls/v3
+          symbols:
+            - verifyCertificateVerify
+            - generateKeySignature
+            - verifyKeySignature
+            - generateCertificateVerify
+          derived_symbols:
+            - Conn.Handshake
+            - Conn.HandshakeContext
+            - Conn.Read
+            - Conn.Write
+            - handshakeFSM.Run
+summary: |-
+    Pion DTLS: DTLS handshake signature scheme confusion allows peer impersonation
+    in github.com/pion/dtls
+cves:
+    - CVE-2026-135388
+ghsas:
+    - GHSA-7c2r-jhm9-43vf
+references:
+    - advisory: https://github.com/pion/dtls/security/advisories/GHSA-7c2r-jhm9-43vf
+    - fix: https://github.com/pion/dtls/commit/87aff19290780eb4b2db31d1402faf8f425a8ff1
+    - fix: https://github.com/pion/dtls/commit/cb560535461a483f2930a91a474e72fa6b615b87
+    - fix: https://github.com/pion/dtls/pull/1229
+    - web: https://github.com/pion/dtls/releases/tag/v3.1.13
+    - web: https://github.com/pion/dtls/releases/tag/v4.0.0-rc.6
+source:
+    id: GHSA-7c2r-jhm9-43vf
+    created: 2026-12-07T09:53:16.550238-05:00
+review_status: REVIEWED

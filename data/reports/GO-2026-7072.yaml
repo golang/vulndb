@@ -1,0 +1,31 @@
+id: GO-2026-7072
+modules:
+    - module: github.com/Sriram-PR/doc-scraper/v2
+      versions:
+        - introduced: 2.7.0
+        - fixed: 2.24.1
+      vulnerable_at: 2.24.0
+      packages:
+        - package: github.com/Sriram-PR/doc-scraper/v2/pkg/fetch
+          symbols:
+            - IsBlockedAddr
+            - embeddedIPv4
+          derived_symbols:
+            - Fetcher.FetchWithRetry
+summary: SSRF guard allows special-purpose IP ranges in github.com/Sriram-PR/doc-scraper
+description: |-
+    The SSRF protection in github.com/Sriram-PR/doc-scraper/v2 failed to block
+    several IANA special-purpose IP ranges, including IPv4-translated IPv6
+    addresses (::ffff:0:0/96), benchmarking (198.18.0.0/15), reserved
+    (240.0.0.0/4), documentation ranges, and the Azure host endpoint
+    168.63.129.16.
+ghsas:
+    - GHSA-whqv-f44h-wm92
+references:
+    - advisory: https://github.com/Sriram-PR/doc-scraper/security/advisories/GHSA-whqv-f44h-wm92
+    - fix: https://github.com/Sriram-PR/doc-scraper/commit/bcbf2304e04cb1c8ce1547ba862a582660f45eaa
+    - web: https://github.com/Sriram-PR/doc-scraper/releases/tag/v2.24.1
+source:
+    id: go-security-team
+    created: 2026-12-07T09:49:00.093154-05:00
+review_status: REVIEWED

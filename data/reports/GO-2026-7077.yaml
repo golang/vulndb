@@ -1,0 +1,34 @@
+id: GO-2026-7077
+modules:
+    - module: github.com/pkg/sftp
+      versions:
+        - fixed: 1.13.13
+      vulnerable_at: 1.13.12
+      packages:
+        - package: github.com/pkg/sftp
+          symbols:
+            - RequestServer.packetWorker
+          derived_symbols:
+            - RequestServer.Serve
+            - Server.Serve
+summary: |-
+    Data race on Request.Method allows server crash via pipelined OPEN and
+    READ/WRITE in github.com/pkg/sftp
+description: |-
+    RequestServer registers a new handle in openRequests before Request.open or
+    Request.opendir initializes Request.Method. An authenticated client that
+    pipelines an OPEN or OPENDIR request followed by a READ or WRITE on the next
+    sequential handle can trigger a data race on Request.Method, leading to a
+    nil-pointer dereference panic that terminates the server process.
+ghsas:
+    - GHSA-2cq8-f6vp-3rjq
+credits:
+    - ZsombiiHUN
+references:
+    - advisory: https://github.com/pkg/sftp/security/advisories/GHSA-2cq8-f6vp-3rjq
+    - fix: https://github.com/pkg/sftp/commit/a50f34632f46e16d34d6de9f83fb6a747c338eb7
+    - web: https://github.com/pkg/sftp/releases/tag/v1.13.13
+source:
+    id: go-security-team
+    created: 2026-12-07T09:48:12.795037-05:00
+review_status: REVIEWED

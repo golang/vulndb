@@ -1,0 +1,48 @@
+id: GO-2026-7070
+modules:
+    - module: github.com/Sriram-PR/doc-scraper/v2
+      versions:
+        - introduced: 2.7.0
+        - fixed: 2.24.1
+      vulnerable_at: 2.24.0
+      packages:
+        - package: github.com/Sriram-PR/doc-scraper/v2/pkg/crawler
+          symbols:
+            - Crawler.processSinglePageTask
+            - Crawler.readAndParseBody
+          derived_symbols:
+            - Crawler.Run
+        - package: github.com/Sriram-PR/doc-scraper/v2/pkg/discover
+          symbols:
+            - Discoverer.Run
+            - Discoverer.fetchPage
+            - parseSitemapStream
+          derived_symbols:
+            - Discoverer.DraftSite
+        - package: github.com/Sriram-PR/doc-scraper/v2/pkg/mcp
+          symbols:
+            - Server.handleGetPage
+          derived_symbols:
+            - Server.Run
+        - package: github.com/Sriram-PR/doc-scraper/v2/pkg/sitemap
+          symbols:
+            - readSitemapBody
+          derived_symbols:
+            - SitemapProcessor.Probe
+            - SitemapProcessor.Start
+summary: Memory exhaustion via crafted pages and sitemaps in github.com/Sriram-PR/doc-scraper
+description: |-
+    Crafted HTML pages and compressed sitemaps can exhaust memory during
+    crawling, page retrieval, discovery, and sitemap parsing in
+    github.com/Sriram-PR/doc-scraper/v2 because HTML bodies were parsed without
+    weighing and decompressed sitemap sizes were not bounded.
+ghsas:
+    - GHSA-3fr7-6qfr-v7p8
+references:
+    - advisory: https://github.com/Sriram-PR/doc-scraper/security/advisories/GHSA-3fr7-6qfr-v7p8
+    - fix: https://github.com/Sriram-PR/doc-scraper/commit/bcbf2304e04cb1c8ce1547ba862a582660f45eaa
+    - web: https://github.com/Sriram-PR/doc-scraper/releases/tag/v2.24.1
+source:
+    id: go-security-team
+    created: 2026-12-07T09:49:01.269785-05:00
+review_status: REVIEWED

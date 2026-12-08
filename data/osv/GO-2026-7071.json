@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7071",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-3694-mrpw-f8vq"
+  ],
+  "summary": "Unbounded cross-host sitemap index recursion in github.com/Sriram-PR/doc-scraper",
+  "details": "Sitemap indexes in github.com/Sriram-PR/doc-scraper/v2 were followed without a recursion depth or total sitemap count limit, and discovery fetched sitemaps from arbitrary hosts rather than restricting them to the start page's host, enabling denial of service and request amplification.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/Sriram-PR/doc-scraper/v2",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "2.7.0"
+            },
+            {
+              "fixed": "2.24.1"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/Sriram-PR/doc-scraper/v2/pkg/discover",
+            "symbols": [
+              "Discoverer.DraftSite",
+              "Discoverer.Run",
+              "Discoverer.loadSitemap",
+              "Discoverer.streamSitemap"
+            ]
+          },
+          {
+            "path": "github.com/Sriram-PR/doc-scraper/v2/pkg/sitemap",
+            "symbols": [
+              "SitemapProcessor.Probe",
+              "SitemapProcessor.Start",
+              "SitemapProcessor.handleSitemapIndex",
+              "SitemapProcessor.processSitemap"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/Sriram-PR/doc-scraper/security/advisories/GHSA-3694-mrpw-f8vq"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/Sriram-PR/doc-scraper/commit/bcbf2304e04cb1c8ce1547ba862a582660f45eaa"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Sriram-PR/doc-scraper/releases/tag/v2.24.1"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7071",
+    "review_status": "REVIEWED"
+  }
+}

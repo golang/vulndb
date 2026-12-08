@@ -1,0 +1,41 @@
+id: GO-2026-7058
+modules:
+    - module: go.opentelemetry.io/collector/config/configgrpc
+      versions:
+        - fixed: 1.71.0
+      vulnerable_at: 1.70.0
+      packages:
+        - package: go.opentelemetry.io/collector/config/configgrpc
+          symbols:
+            - ServerConfig.getGrpcServerOptions
+          derived_symbols:
+            - ServerConfig.ToServer
+        - package: go.opentelemetry.io/collector/config/configgrpc/internal/grpccompression/zstd
+          symbols:
+            - compressor.Decompress
+    - module: go.opentelemetry.io/collector/config/confighttp
+      versions:
+        - introduced: 0.81.0
+        - fixed: 1.71.0
+      vulnerable_at: 0.164.0
+      packages:
+        - package: go.opentelemetry.io/collector/config/confighttp
+          symbols:
+            - httpContentDecompressor
+          derived_symbols:
+            - ServerConfig.ToServer
+summary: |-
+    Unbounded zstd decoder window permits memory exhaustion in
+    go.opentelemetry.io/collector/config/configgrpc
+ghsas:
+    - GHSA-vf52-ppm4-c35w
+references:
+    - advisory: https://github.com/open-telemetry/opentelemetry-collector/security/advisories/GHSA-vf52-ppm4-c35w
+    - fix: https://github.com/open-telemetry/opentelemetry-collector/commit/2583302d78e19c4cf7fda45b664ea55cdf39a735
+    - web: https://github.com/open-telemetry/opentelemetry-collector/issues/16280
+    - web: https://github.com/open-telemetry/opentelemetry-collector/pull/16281
+    - web: https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.165.0
+source:
+    id: GHSA-vf52-ppm4-c35w
+    created: 2026-12-07T09:50:52.053303-05:00
+review_status: REVIEWED

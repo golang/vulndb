@@ -1,0 +1,63 @@
+id: GO-2026-7069
+modules:
+    - module: github.com/pion/dtls/v2
+      versions:
+        - introduced: 2.1.0
+      vulnerable_at: 2.2.12
+      packages:
+        - package: github.com/pion/dtls/v2
+          symbols:
+            - flight4Parse
+          derived_symbols:
+            - Client
+            - ClientWithContext
+            - Dial
+            - DialWithContext
+            - Resume
+            - Server
+            - ServerWithContext
+            - handshakeFSM.Run
+            - listener.Accept
+    - module: github.com/pion/dtls/v3
+      versions:
+        - fixed: 3.1.14
+      vulnerable_at: 3.1.13
+      packages:
+        - package: github.com/pion/dtls/v3
+          symbols:
+            - flight4ProcessClientFlight
+            - flight4Parse
+          derived_symbols:
+            - Conn.Handshake
+            - Conn.HandshakeContext
+            - Conn.Read
+            - Conn.Write
+            - handshakeFSM.Run
+    - module: github.com/pion/dtls/v4
+      versions:
+        - fixed: 4.0.0-rc.6
+      vulnerable_at: 4.0.0-rc.5
+      packages:
+        - package: github.com/pion/dtls/v4/internal/flight/flight12
+          symbols:
+            - flight4Parse
+          derived_symbols:
+            - Parse
+summary: |-
+    Pion DTLS: Client authentication bypass through premature DTLS 1.2 session
+    caching in github.com/pion/dtls
+cves:
+    - CVE-2026-135389
+ghsas:
+    - GHSA-hhpj-h56m-9f2p
+references:
+    - advisory: https://github.com/pion/dtls/security/advisories/GHSA-hhpj-h56m-9f2p
+    - fix: https://github.com/pion/dtls/commit/410ac0ef28df49757d3a695c10dda75137e1dbf2
+    - fix: https://github.com/pion/dtls/commit/ce84b979bcb5449727b3ea5c57add4e1edb33284
+    - fix: https://github.com/pion/dtls/pull/1234
+    - web: https://github.com/pion/dtls/releases/tag/v3.1.14
+    - web: https://github.com/pion/dtls/releases/tag/v4.0.0-rc.6
+source:
+    id: GHSA-hhpj-h56m-9f2p
+    created: 2026-12-07T09:49:03.721112-05:00
+review_status: REVIEWED

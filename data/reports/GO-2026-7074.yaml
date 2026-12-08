@@ -1,0 +1,25 @@
+id: GO-2026-7074
+modules:
+    - module: github.com/getfider/fider
+      versions:
+        - fixed: 0.36.0
+      vulnerable_at: 0.35.0
+      packages:
+        - package: github.com/getfider/fider/app/services/sqlstore/postgres
+          symbols:
+            - getVerificationByKey
+summary: |-
+    Fider: Multi-tenant verification-key bypass enables cross-tenant account
+    takeover in github.com/getfider/fider
+cves:
+    - CVE-2026-65840
+ghsas:
+    - GHSA-vxjw-gv4f-vq58
+references:
+    - advisory: https://github.com/getfider/fider/security/advisories/GHSA-vxjw-gv4f-vq58
+    - fix: https://github.com/getfider/fider/commit/ce4f44bb1055d7f6e4a948613c1cfcd5d53126c8
+    - web: https://github.com/getfider/fider/releases/tag/v0.36.0
+source:
+    id: GHSA-vxjw-gv4f-vq58
+    created: 2026-12-07T09:48:20.41411-05:00
+review_status: REVIEWED

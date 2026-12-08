@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7072",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-whqv-f44h-wm92"
+  ],
+  "summary": "SSRF guard allows special-purpose IP ranges in github.com/Sriram-PR/doc-scraper",
+  "details": "The SSRF protection in github.com/Sriram-PR/doc-scraper/v2 failed to block several IANA special-purpose IP ranges, including IPv4-translated IPv6 addresses (::ffff:0:0/96), benchmarking (198.18.0.0/15), reserved (240.0.0.0/4), documentation ranges, and the Azure host endpoint 168.63.129.16.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/Sriram-PR/doc-scraper/v2",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "2.7.0"
+            },
+            {
+              "fixed": "2.24.1"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/Sriram-PR/doc-scraper/v2/pkg/fetch",
+            "symbols": [
+              "Fetcher.FetchWithRetry",
+              "IsBlockedAddr",
+              "embeddedIPv4"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/Sriram-PR/doc-scraper/security/advisories/GHSA-whqv-f44h-wm92"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/Sriram-PR/doc-scraper/commit/bcbf2304e04cb1c8ce1547ba862a582660f45eaa"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Sriram-PR/doc-scraper/releases/tag/v2.24.1"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7072",
+    "review_status": "REVIEWED"
+  }
+}

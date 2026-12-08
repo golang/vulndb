@@ -1,0 +1,33 @@
+id: GO-2026-7048
+modules:
+    - module: github.com/gohugoio/hugo
+      versions:
+        - introduced: 0.56.0
+        - fixed: 0.170.0
+      vulnerable_at: 0.169.0
+      packages:
+        - package: github.com/gohugoio/hugo/modules
+          symbols:
+            - Client.createThemeDirname
+            - collector.getAndCreateModule
+            - collector.collectModulesTXT
+          derived_symbols:
+            - Client.Collect
+            - Client.Get
+            - Client.Graph
+            - Client.Tidy
+            - Client.Vendor
+summary: |-
+    Hugo: Build-host file disclosure through path traversal in vendored module
+    metadata in github.com/gohugoio/hugo
+ghsas:
+    - GHSA-r48v-r4vw-h9v8
+references:
+    - advisory: https://github.com/gohugoio/hugo/security/advisories/GHSA-r48v-r4vw-h9v8
+    - fix: https://github.com/gohugoio/hugo/commit/d41a8a196e6b2fd5e5aa886c790d6c679dd73be0
+    - fix: https://github.com/gohugoio/hugo/pull/15564
+    - web: https://github.com/gohugoio/hugo/releases/tag/v0.170.0
+source:
+    id: GHSA-r48v-r4vw-h9v8
+    created: 2026-12-07T09:51:45.604271-05:00
+review_status: REVIEWED

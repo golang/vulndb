@@ -1,0 +1,38 @@
+id: GO-2026-7071
+modules:
+    - module: github.com/Sriram-PR/doc-scraper/v2
+      versions:
+        - introduced: 2.7.0
+        - fixed: 2.24.1
+      vulnerable_at: 2.24.0
+      packages:
+        - package: github.com/Sriram-PR/doc-scraper/v2/pkg/discover
+          symbols:
+            - Discoverer.loadSitemap
+            - Discoverer.streamSitemap
+          derived_symbols:
+            - Discoverer.DraftSite
+            - Discoverer.Run
+        - package: github.com/Sriram-PR/doc-scraper/v2/pkg/sitemap
+          symbols:
+            - SitemapProcessor.processSitemap
+            - SitemapProcessor.handleSitemapIndex
+          derived_symbols:
+            - SitemapProcessor.Probe
+            - SitemapProcessor.Start
+summary: Unbounded cross-host sitemap index recursion in github.com/Sriram-PR/doc-scraper
+description: |-
+    Sitemap indexes in github.com/Sriram-PR/doc-scraper/v2 were followed without
+    a recursion depth or total sitemap count limit, and discovery fetched
+    sitemaps from arbitrary hosts rather than restricting them to the start
+    page's host, enabling denial of service and request amplification.
+ghsas:
+    - GHSA-3694-mrpw-f8vq
+references:
+    - advisory: https://github.com/Sriram-PR/doc-scraper/security/advisories/GHSA-3694-mrpw-f8vq
+    - fix: https://github.com/Sriram-PR/doc-scraper/commit/bcbf2304e04cb1c8ce1547ba862a582660f45eaa
+    - web: https://github.com/Sriram-PR/doc-scraper/releases/tag/v2.24.1
+source:
+    id: go-security-team
+    created: 2026-12-07T09:49:00.646126-05:00
+review_status: REVIEWED
