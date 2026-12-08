@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7038",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-97050"
+  ],
+  "summary": "Excessive memory consumption from unused JSON errors in decoding in encoding/json",
+  "details": "When using the ReportErrorsWithLegacySemantics(true) option (always set by encoding/json, off by default in encoding/json/v2), a malicious input could cause decoding to construct a large number of error values, leading to CPU and/or memory consumption disproportionate to the input size.",
+  "affected": [
+    {
+      "package": {
+        "name": "stdlib",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "1.27.0-0"
+            },
+            {
+              "fixed": "1.27.5"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "encoding/json",
+            "symbols": [
+              "Decoder.Decode",
+              "Unmarshal"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": {
+        "name": "stdlib",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "1.25.0-0"
+            },
+            {
+              "fixed": "1.27.5"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "encoding/json/v2",
+            "symbols": [
+              "Marshal",
+              "MarshalEncode",
+              "MarshalWrite",
+              "Unmarshal",
+              "UnmarshalDecode",
+              "UnmarshalRead",
+              "newUnmarshalErrorAfter",
+              "newUnmarshalErrorBefore"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "FIX",
+      "url": "https://go.dev/cl/870225"
+    },
+    {
+      "type": "FIX",
+      "url": "https://go.dev/cl/871243"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://go.dev/issue/83251"
+    },
+    {
+      "type": "WEB",
+      "url": "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Anthropic and Ada Logics"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7038",
+    "review_status": "REVIEWED"
+  }
+}

@@ -1,0 +1,34 @@
+id: GO-2026-7039
+modules:
+    - module: std
+      versions:
+        - fixed: 1.26.12
+        - introduced: 1.27.0-0
+        - fixed: 1.27.5
+      vulnerable_at: 1.27.4
+      packages:
+        - package: mime/multipart
+          symbols:
+            - Part.parseContentDisposition
+          derived_symbols:
+            - Part.FileName
+            - Part.FormName
+            - Reader.ReadForm
+summary: Small field names can pin large Content-Disposition headers in memory in mime/multipart
+description: |-
+    A Content-Disposition header containing a small field and/or file name in a long
+    header value (filled with spaces or other parameters) pinned the entire header
+    in memory while only counting the field and file name against parsing limits.
+credits:
+    - SecBuddy (with Hy4 @HY-CyberTeam) of Tencent @KeenSecurityLab
+references:
+    - fix: https://go.dev/cl/870224
+    - report: https://go.dev/issue/83244
+    - web: https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI
+cve_metadata:
+    id: CVE-2026-97049
+    cwe: 'CWE-401: Missing Release of Memory after Effective Lifetime'
+source:
+    id: go-security-team
+    created: 2026-12-08T00:00:00Z
+review_status: REVIEWED

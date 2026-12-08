@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7039",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-97049"
+  ],
+  "summary": "Small field names can pin large Content-Disposition headers in memory in mime/multipart",
+  "details": "A Content-Disposition header containing a small field and/or file name in a long header value (filled with spaces or other parameters) pinned the entire header in memory while only counting the field and file name against parsing limits.",
+  "affected": [
+    {
+      "package": {
+        "name": "stdlib",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.26.12"
+            },
+            {
+              "introduced": "1.27.0-0"
+            },
+            {
+              "fixed": "1.27.5"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "mime/multipart",
+            "symbols": [
+              "Part.FileName",
+              "Part.FormName",
+              "Part.parseContentDisposition",
+              "Reader.ReadForm"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "FIX",
+      "url": "https://go.dev/cl/870224"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://go.dev/issue/83244"
+    },
+    {
+      "type": "WEB",
+      "url": "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI"
+    }
+  ],
+  "credits": [
+    {
+      "name": "SecBuddy (with Hy4 @HY-CyberTeam) of Tencent @KeenSecurityLab"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7039",
+    "review_status": "REVIEWED"
+  }
+}

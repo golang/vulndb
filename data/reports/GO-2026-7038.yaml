@@ -1,0 +1,50 @@
+id: GO-2026-7038
+modules:
+    - module: std
+      versions:
+        - introduced: 1.27.0-0
+        - fixed: 1.27.5
+      vulnerable_at: 1.27.4
+      packages:
+        - package: encoding/json
+          symbols:
+            - Decoder.Decode
+            - Unmarshal
+    - module: std
+      versions:
+        - introduced: 1.25.0-0
+        - fixed: 1.27.5
+      vulnerable_at: 1.27.4
+      packages:
+        - package: encoding/json/v2
+          symbols:
+            - Unmarshal
+            - UnmarshalDecode
+            - UnmarshalRead
+            - newUnmarshalErrorAfter
+            - newUnmarshalErrorBefore
+          derived_symbols:
+            - Marshal
+            - MarshalEncode
+            - MarshalWrite
+summary: Excessive memory consumption from unused JSON errors in decoding in encoding/json
+description: |-
+    When using the ReportErrorsWithLegacySemantics(true) option
+    (always set by encoding/json, off by default in encoding/json/v2),
+    a malicious input could cause decoding to construct a large number
+    of error values, leading to CPU and/or memory consumption disproportionate
+    to the input size.
+credits:
+    - Anthropic and Ada Logics
+references:
+    - fix: https://go.dev/cl/870225
+    - fix: https://go.dev/cl/871243
+    - report: https://go.dev/issue/83251
+    - web: https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI
+cve_metadata:
+    id: CVE-2026-97050
+    cwe: 'CWE-405: Asymmetric Resource Consumption (Amplification)'
+source:
+    id: go-security-team
+    created: 2026-12-08T00:00:00Z
+review_status: REVIEWED

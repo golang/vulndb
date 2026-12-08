@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7051",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-97044"
+  ],
+  "summary": "Excessive CPU consumption in IDNA processing in net/http",
+  "details": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
+  "affected": [
+    {
+      "package": {
+        "name": "stdlib",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.26.12"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "net/http",
+            "symbols": [
+              "Request.write",
+              "http2authorityAddr",
+              "idnaASCII"
+            ]
+          },
+          {
+            "path": "net/http/internal/httpcommon",
+            "symbols": [
+              "EncodeHeaders"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": {
+        "name": "stdlib",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "1.27.0-0"
+            },
+            {
+              "fixed": "1.27.5"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "net/http",
+            "symbols": [
+              "Client.CloseIdleConnections",
+              "Client.Do",
+              "Client.Get",
+              "Client.Head",
+              "Client.Post",
+              "Client.PostForm",
+              "ClientConn.Close",
+              "ClientConn.RoundTrip",
+              "Get",
+              "Head",
+              "Post",
+              "PostForm",
+              "Request.Write",
+              "Request.WriteProxy",
+              "Request.write",
+              "Transport.CloseIdleConnections",
+              "Transport.NewClientConn",
+              "Transport.RoundTrip",
+              "http1ClientConn.Close",
+              "http1ClientConn.RoundTrip",
+              "http2ClientConn.RoundTrip",
+              "http2RoundTripper.RoundTrip",
+              "idnaASCII",
+              "shouldCopyHeaderOnRedirect"
+            ]
+          },
+          {
+            "path": "net/http/internal/http2",
+            "symbols": [
+              "ClientConn.RoundTrip",
+              "NetHTTPClientConn.RoundTrip",
+              "Transport.AddConn",
+              "Transport.RoundTrip",
+              "Transport.RoundTripOpt",
+              "authorityAddr"
+            ]
+          },
+          {
+            "path": "net/http/internal/httpcommon",
+            "symbols": [
+              "EncodeHeaders"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": {
+        "name": "golang.org/x/net",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "0.64.0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "golang.org/x/net/idna",
+            "symbols": [
+              "Profile.ToASCII",
+              "Profile.ToUnicode",
+              "ToASCII",
+              "ToUnicode",
+              "encode"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "FIX",
+      "url": "https://go.dev/cl/851666"
+    },
+    {
+      "type": "FIX",
+      "url": "https://go.dev/cl/851765"
+    },
+    {
+      "type": "FIX",
+      "url": "https://go.dev/cl/868821"
+    },
+    {
+      "type": "FIX",
+      "url": "https://go.dev/cl/868822"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://go.dev/issue/82374"
+    },
+    {
+      "type": "WEB",
+      "url": "https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI"
+    }
+  ],
+  "credits": [
+    {
+      "name": "KC1zs4 (https://github.com/KC1zs4)"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7051",
+    "review_status": "REVIEWED"
+  }
+}

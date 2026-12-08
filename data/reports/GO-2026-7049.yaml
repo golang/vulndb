@@ -1,0 +1,54 @@
+id: GO-2026-7049
+modules:
+    - module: std
+      versions:
+        - fixed: 1.26.12
+        - introduced: 1.27.0-0
+        - fixed: 1.27.5
+      vulnerable_at: 1.27.4
+      packages:
+        - package: net/http
+          symbols:
+            - Transport.dialConn
+            - persistConn.addTLS
+          derived_symbols:
+            - Client.CloseIdleConnections
+            - Client.Do
+            - Client.Get
+            - Client.Head
+            - Client.Post
+            - Client.PostForm
+            - ClientConn.Close
+            - ClientConn.RoundTrip
+            - Get
+            - Head
+            - Post
+            - PostForm
+            - Transport.CloseIdleConnections
+            - Transport.NewClientConn
+            - Transport.RoundTrip
+            - http1ClientConn.Close
+            - http1ClientConn.RoundTrip
+summary: HTTPS proxy HTTP/2 connection pooled under target authority in net/http
+description: |-
+    Under certain circumstances, an HTTPS proxy could observe the content of HTTPS
+    requests sent by a net/http client. If the client is configured to use an
+    https:// proxy, and the client sends an unencrypted HTTP request to some target
+    host via the proxy, the encrypted connection to the proxy was improperly placed
+    in the client connection pool under the address of the target host. A subsequent
+    encrypted HTTPS request to that target would then be sent directly to the proxy.
+credits:
+    - Dickson Wu (SEAL & CertiK)
+references:
+    - fix: https://go.dev/cl/865947
+    - fix: https://go.dev/cl/867325
+    - fix: https://go.dev/cl/865664
+    - report: https://go.dev/issue/83349
+    - web: https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI
+cve_metadata:
+    id: CVE-2026-97053
+    cwe: 'CWE-923: Improper Restriction of Communication Channel to Intended Endpoints'
+source:
+    id: go-security-team
+    created: 2026-12-08T00:00:00Z
+review_status: REVIEWED
