@@ -1,0 +1,29 @@
+id: GO-2026-7107
+modules:
+    - module: github.com/portainer/portainer
+      versions:
+        - fixed: 0.6.1-0.20260625011741-90a3374c2e8e
+      non_go_versions:
+        - introduced: 2.22.0
+        - fixed: 2.39.4
+        - introduced: 2.40.0
+        - fixed: 2.44.0
+      vulnerable_at: 0.6.0
+summary: 'Portainer: Authorization Bypass in Docker Dashboard Endpoint in github.com/portainer/portainer'
+cves:
+    - CVE-2026-102644
+ghsas:
+    - GHSA-xgxf-49p8-rqqp
+references:
+    - advisory: https://github.com/portainer/portainer/security/advisories/GHSA-xgxf-49p8-rqqp
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-102644
+    - fix: https://github.com/portainer/portainer/commit/37bd8c06b53065ce34ac528114c8e4e702e2e381
+    - fix: https://github.com/portainer/portainer/commit/d3327c1af2d73d87ab6301e57087fc0da20b31b0
+    - report: https://github.com/portainer/portainer/issues/2953
+    - report: https://github.com/portainer/portainer/issues/2983
+    - web: https://github.com/portainer/portainer/releases/tag/2.39.4
+    - web: https://github.com/portainer/portainer/releases/tag/2.44.0
+source:
+    id: GHSA-xgxf-49p8-rqqp
+    created: 2026-12-09T17:37:29.124711-05:00
+review_status: UNREVIEWED

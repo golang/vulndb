@@ -1,0 +1,24 @@
+id: GO-2026-7106
+modules:
+    - module: gogs.io/gogs
+      non_go_versions:
+        - fixed: 0.14.4
+      vulnerable_at: 0.13.3
+summary: Gogs repository API revision argument injection exposes internal details to logs in gogs.io/gogs
+cves:
+    - CVE-2026-84362
+ghsas:
+    - GHSA-mxrh-2rxr-6mqc
+references:
+    - advisory: https://github.com/gogs/gogs/security/advisories/GHSA-mxrh-2rxr-6mqc
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-84362
+    - fix: https://github.com/gogs/git-module/commit/4c38315107666f61369c6bb7fd18cfbfc88e13a2
+    - web: https://github.com/gogs/git-module/pull/142
+    - fix: https://github.com/gogs/gogs/commit/7cfff0a380301f1b7f38f092e4fc72e913f31ec9
+    - fix: https://github.com/gogs/gogs/commit/c82e348e0aca1387146827f6705dd93f5a9840a0
+    - web: https://github.com/gogs/gogs/pull/8393
+    - web: https://github.com/gogs/gogs/releases/tag/v0.14.4
+source:
+    id: GHSA-mxrh-2rxr-6mqc
+    created: 2026-12-09T17:38:10.462607-05:00
+review_status: UNREVIEWED

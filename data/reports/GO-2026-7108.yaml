@@ -1,0 +1,23 @@
+id: GO-2026-7108
+modules:
+    - module: github.com/gruntwork-io/terragrunt
+      versions:
+        - fixed: 1.1.1
+      vulnerable_at: 1.1.0
+summary: |-
+    Terragrunt: Engine ZIP archive extraction has no size or file-count limits,
+    enabling decompression bomb DoS in github.com/gruntwork-io/terragrunt
+cves:
+    - CVE-2026-64673
+ghsas:
+    - GHSA-qchr-fph4-5x9f
+references:
+    - advisory: https://github.com/gruntwork-io/terragrunt/security/advisories/GHSA-qchr-fph4-5x9f
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-64673
+    - fix: https://github.com/gruntwork-io/terragrunt/commit/6bc00883791026ed729c5682f88c584ffa0d6ff0
+    - fix: https://github.com/gruntwork-io/terragrunt/pull/6437
+    - web: https://github.com/gruntwork-io/terragrunt/releases/tag/v1.1.1
+source:
+    id: GHSA-qchr-fph4-5x9f
+    created: 2026-12-09T17:37:20.428415-05:00
+review_status: UNREVIEWED

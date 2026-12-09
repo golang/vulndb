@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7106",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-84362",
+    "GHSA-mxrh-2rxr-6mqc"
+  ],
+  "summary": "Gogs repository API revision argument injection exposes internal details to logs in gogs.io/gogs",
+  "details": "Gogs repository API revision argument injection exposes internal details to logs in gogs.io/gogs.\n\nNOTE: The source advisory for this report contains additional versions that could not be automatically mapped to standard Go module versions.\n\n(If this is causing false-positive reports from vulnerability scanners, please suggest an edit to the report.)\n\nThe additional affected modules and versions are: gogs.io/gogs before v0.14.4.",
+  "affected": [
+    {
+      "package": {
+        "name": "gogs.io/gogs",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "custom_ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "0"
+              },
+              {
+                "fixed": "0.14.4"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/gogs/gogs/security/advisories/GHSA-mxrh-2rxr-6mqc"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84362"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/gogs/git-module/commit/4c38315107666f61369c6bb7fd18cfbfc88e13a2"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/gogs/git-module/pull/142"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/gogs/gogs/commit/7cfff0a380301f1b7f38f092e4fc72e913f31ec9"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/gogs/gogs/commit/c82e348e0aca1387146827f6705dd93f5a9840a0"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/gogs/gogs/pull/8393"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/gogs/gogs/releases/tag/v0.14.4"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7106",
+    "review_status": "UNREVIEWED"
+  }
+}

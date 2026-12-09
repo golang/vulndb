@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7107",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-102644",
+    "GHSA-xgxf-49p8-rqqp"
+  ],
+  "summary": "Portainer: Authorization Bypass in Docker Dashboard Endpoint in github.com/portainer/portainer",
+  "details": "Portainer: Authorization Bypass in Docker Dashboard Endpoint in github.com/portainer/portainer.\n\nNOTE: The source advisory for this report contains additional versions that could not be automatically mapped to standard Go module versions.\n\n(If this is causing false-positive reports from vulnerability scanners, please suggest an edit to the report.)\n\nThe additional affected modules and versions are: github.com/portainer/portainer from v2.22.0 before v2.39.4, from v2.40.0 before v2.44.0.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/portainer/portainer",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "0.6.1-0.20260625011741-90a3374c2e8e"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "custom_ranges": [
+          {
+            "type": "ECOSYSTEM",
+            "events": [
+              {
+                "introduced": "2.22.0"
+              },
+              {
+                "fixed": "2.39.4"
+              },
+              {
+                "introduced": "2.40.0"
+              },
+              {
+                "fixed": "2.44.0"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/portainer/portainer/security/advisories/GHSA-xgxf-49p8-rqqp"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102644"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/portainer/portainer/commit/37bd8c06b53065ce34ac528114c8e4e702e2e381"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/portainer/portainer/commit/d3327c1af2d73d87ab6301e57087fc0da20b31b0"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://github.com/portainer/portainer/issues/2953"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://github.com/portainer/portainer/issues/2983"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/portainer/portainer/releases/tag/2.39.4"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/portainer/portainer/releases/tag/2.44.0"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7107",
+    "review_status": "UNREVIEWED"
+  }
+}

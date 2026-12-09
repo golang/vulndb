@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7109",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-110796",
+    "GHSA-45f2-5q3r-xgg6"
+  ],
+  "summary": "ZITADEL: Unauthenticated account takeover via passkey enrollment on Login V1 and Login V2 in github.com/zitadel/zitadel",
+  "details": "ZITADEL: Unauthenticated account takeover via passkey enrollment on Login V1 and Login V2 in github.com/zitadel/zitadel",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/zitadel/zitadel",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "1.80.0-v2.20.0.20250304110930-0c87a96e2c35"
+            },
+            {
+              "fixed": "1.80.0-v2.20.0.20260729034556-6fa5c0e66275"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {}
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/zitadel/zitadel/security/advisories/GHSA-45f2-5q3r-xgg6"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110796"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/zitadel/zitadel/commit/6fa5c0e662756d34b933a4eedc4a1ab8da72e596"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/zitadel/zitadel/commit/c20d6132965654bb761cd9009a5f013be2b5cf68"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/zitadel/zitadel/commit/dd975b8fc5bb20236b8ad535ebf4567d4e10f2f8"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/zitadel/zitadel/releases/tag/v3.4.14"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/zitadel/zitadel/releases/tag/v4.16.2"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7109",
+    "review_status": "UNREVIEWED"
+  }
+}

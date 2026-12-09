@@ -1,0 +1,23 @@
+id: GO-2026-7104
+modules:
+    - module: github.com/gruntwork-io/terragrunt
+      versions:
+        - fixed: 1.1.1
+      vulnerable_at: 1.1.0
+summary: |-
+    Terragrunt: CAS Git source `ref` values can execute local commands through `git
+    fetch` in github.com/gruntwork-io/terragrunt
+cves:
+    - CVE-2026-104193
+ghsas:
+    - GHSA-mgh6-c957-m897
+references:
+    - advisory: https://github.com/gruntwork-io/terragrunt/security/advisories/GHSA-mgh6-c957-m897
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-104193
+    - fix: https://github.com/gruntwork-io/terragrunt/commit/7d50250d03e4fda1ef70af8cae1ce9eb9c91a9c0
+    - fix: https://github.com/gruntwork-io/terragrunt/pull/6452
+    - web: https://github.com/gruntwork-io/terragrunt/releases/tag/v1.1.1
+source:
+    id: GHSA-mgh6-c957-m897
+    created: 2026-12-09T17:38:30.263511-05:00
+review_status: UNREVIEWED

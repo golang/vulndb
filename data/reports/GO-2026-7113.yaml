@@ -1,0 +1,23 @@
+id: GO-2026-7113
+modules:
+    - module: github.com/zitadel/zitadel
+      versions:
+        - fixed: 1.80.0-v2.20.0.20260729034627-fe935d91b87d
+      vulnerable_at: 1.80.0-v2.20
+summary: |-
+    ZITADEL: Server-Side Request Forgery (SSRF) in Organization Domain HTTP
+    Verification in github.com/zitadel/zitadel
+cves:
+    - CVE-2026-110800
+ghsas:
+    - GHSA-93hm-8q29-c8cr
+references:
+    - advisory: https://github.com/zitadel/zitadel/security/advisories/GHSA-93hm-8q29-c8cr
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-110800
+    - fix: https://github.com/zitadel/zitadel/commit/35122e43974d542297018c57cc0fffb9db8a64ac
+    - fix: https://github.com/zitadel/zitadel/commit/fe935d91b87d4a57bc047d038ad8ecf220c30fb3
+    - web: https://github.com/zitadel/zitadel/releases/tag/v4.16.2
+source:
+    id: GHSA-93hm-8q29-c8cr
+    created: 2026-12-09T17:36:48.113287-05:00
+review_status: UNREVIEWED

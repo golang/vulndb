@@ -1,0 +1,26 @@
+id: GO-2026-7112
+modules:
+    - module: github.com/zitadel/zitadel
+      versions:
+        - introduced: 1.80.0-v2.20.0.20250304110930-0c87a96e2c35
+        - fixed: 1.80.0-v2.20.0.20260729035040-a17af0fe934f
+      vulnerable_at: 1.80.0-v2.20.0.20260729034627-fe935d91b87d
+summary: |-
+    ZITADEL: Unauthenticated Account Pre-Hijacking via Forged External Identity
+    Provider Callback in Login V1 in github.com/zitadel/zitadel
+cves:
+    - CVE-2026-110801
+ghsas:
+    - GHSA-738m-7888-jfv8
+references:
+    - advisory: https://github.com/zitadel/zitadel/security/advisories/GHSA-738m-7888-jfv8
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-110801
+    - fix: https://github.com/zitadel/zitadel/commit/917ade35af9c51e4b57ca8e57488ae95928182ad
+    - fix: https://github.com/zitadel/zitadel/commit/a17af0fe934ff94fcbf6c38d56aee308e1694962
+    - fix: https://github.com/zitadel/zitadel/commit/da677502e1d96c167dd9c630ef1295997b22c700
+    - web: https://github.com/zitadel/zitadel/releases/tag/v3.4.14
+    - web: https://github.com/zitadel/zitadel/releases/tag/v4.16.2
+source:
+    id: GHSA-738m-7888-jfv8
+    created: 2026-12-09T17:36:56.732172-05:00
+review_status: UNREVIEWED

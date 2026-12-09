@@ -1,0 +1,22 @@
+id: GO-2026-7111
+modules:
+    - module: github.com/yaronf/httpsign
+      versions:
+        - fixed: 0.5.2
+      vulnerable_at: 0.5.1
+summary: |-
+    httpsign: Remote unauthenticated panic in VerifyRequest/VerifyResponse via
+    crafted Signature-Input component parameters in github.com/yaronf/httpsign
+cves:
+    - CVE-2026-73859
+ghsas:
+    - GHSA-6wwm-chj6-h3p2
+references:
+    - advisory: https://github.com/yaronf/httpsign/security/advisories/GHSA-6wwm-chj6-h3p2
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-73859
+    - fix: https://github.com/yaronf/httpsign/commit/55dde1a28a1b9d2fc9334f6c93d8e30cee2ac0de
+    - web: https://github.com/yaronf/httpsign/releases/tag/v0.5.2
+source:
+    id: GHSA-6wwm-chj6-h3p2
+    created: 2026-12-09T17:37:05.84727-05:00
+review_status: UNREVIEWED

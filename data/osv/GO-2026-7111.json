@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7111",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-73859",
+    "GHSA-6wwm-chj6-h3p2"
+  ],
+  "summary": "httpsign: Remote unauthenticated panic in VerifyRequest/VerifyResponse via crafted Signature-Input component parameters in github.com/yaronf/httpsign",
+  "details": "httpsign: Remote unauthenticated panic in VerifyRequest/VerifyResponse via crafted Signature-Input component parameters in github.com/yaronf/httpsign",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/yaronf/httpsign",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "0.5.2"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {}
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/yaronf/httpsign/security/advisories/GHSA-6wwm-chj6-h3p2"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73859"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/yaronf/httpsign/commit/55dde1a28a1b9d2fc9334f6c93d8e30cee2ac0de"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/yaronf/httpsign/releases/tag/v0.5.2"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7111",
+    "review_status": "UNREVIEWED"
+  }
+}
