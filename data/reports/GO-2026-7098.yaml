@@ -1,0 +1,63 @@
+id: GO-2026-7098
+modules:
+    - module: github.com/nyaruka/phonenumbers
+      versions:
+        - fixed: 1.8.1
+      vulnerable_at: 1.8.0
+      packages:
+        - package: github.com/nyaruka/phonenumbers
+          symbols:
+            - buildNationalNumberForParsing
+          derived_symbols:
+            - ContainsOnlyValidXChars
+            - FormatInOriginalFormat
+            - GetExampleNumber
+            - GetExampleNumberForNonGeoEntity
+            - GetExampleNumberForType
+            - IsNumberMatch
+            - IsNumberMatchWithOneNumber
+            - Leniency.Verify
+            - Parse
+            - ParseAndKeepRawInput
+            - ParseAndKeepRawInputToNumber
+            - ParseToNumber
+    - module: github.com/nyaruka/phonenumbers/v2
+      versions:
+        - introduced: 2.0.0
+        - fixed: 2.0.4
+      vulnerable_at: 2.0.3
+      packages:
+        - package: github.com/nyaruka/phonenumbers/v2
+          symbols:
+            - buildNationalNumberForParsing
+          derived_symbols:
+            - FormatInOriginalFormat
+            - GetExampleNumber
+            - GetExampleNumberForNonGeoEntity
+            - GetExampleNumberForType
+            - GetExampleNumberForTypeInRegion
+            - GetInvalidExampleNumber
+            - IsNumberMatch
+            - IsNumberMatchWithOneNumber
+            - IsPossibleNumberFromRegion
+            - Leniency.Verify
+            - Parse
+            - ParseAndKeepRawInput
+            - ParseAndKeepRawInputToNumber
+            - ParseToNumber
+summary: Panic in Parse via crafted RFC3966 input in github.com/nyaruka/phonenumbers
+cves:
+    - CVE-2026-81193
+ghsas:
+    - GHSA-374v-j3m9-frpm
+references:
+    - advisory: https://github.com/nyaruka/phonenumbers/security/advisories/GHSA-374v-j3m9-frpm
+    - fix: https://github.com/nyaruka/phonenumbers/commit/be30c4cfc1ff5ff9b9213fadaee54e12a5e55a1c
+    - fix: https://github.com/nyaruka/phonenumbers/commit/d8822927a23f06bbe0fd2fa786540452a08c2487
+    - fix: https://github.com/nyaruka/phonenumbers/pull/268
+    - web: https://github.com/nyaruka/phonenumbers/releases/tag/v1.8.1
+    - web: https://github.com/nyaruka/phonenumbers/releases/tag/v2.0.4
+source:
+    id: GHSA-374v-j3m9-frpm
+    created: 2026-12-08T13:11:22.638474-05:00
+review_status: REVIEWED

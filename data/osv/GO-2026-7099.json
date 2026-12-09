@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7099",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-81492",
+    "GHSA-4h7c-rcfg-mqmw"
+  ],
+  "summary": "Unbounded allocation via untrusted NumberOfLeadingZeros in github.com/nyaruka/phonenumbers",
+  "details": "Unbounded allocation via untrusted NumberOfLeadingZeros in github.com/nyaruka/phonenumbers",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/nyaruka/phonenumbers",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.8.1"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/nyaruka/phonenumbers",
+            "symbols": [
+              "AllNumberGroupsAreExactlyPresent",
+              "AllNumberGroupsRemainGrouped",
+              "Format",
+              "FormatByPattern",
+              "FormatInOriginalFormat",
+              "FormatNationalNumberWithCarrierCode",
+              "FormatNationalNumberWithPreferredCarrierCode",
+              "FormatNumberForMobileDialing",
+              "FormatOutOfCountryCallingNumber",
+              "FormatOutOfCountryKeepingAlphaChars",
+              "FormatWithBuf",
+              "GetCarrierForNumber",
+              "GetCarrierWithPrefixForNumber",
+              "GetGeocodingForNumber",
+              "GetLengthOfGeographicalAreaCode",
+              "GetLengthOfNationalDestinationCode",
+              "GetNationalSignificantNumber",
+              "GetNumberType",
+              "GetRegionCodeForNumber",
+              "GetSafeCarrierDisplayNameForNumber",
+              "GetTimezonesForNumber",
+              "IsNationalPrefixPresentIfRequired",
+              "IsPossibleNumber",
+              "IsPossibleNumberWithReason",
+              "IsPossibleShortNumber",
+              "IsPossibleShortNumberForRegion",
+              "IsValidNumber",
+              "IsValidNumberForRegion",
+              "IsValidShortNumber",
+              "IsValidShortNumberForRegion",
+              "Leniency.Verify",
+              "TruncateTooLongNumber"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": {
+        "name": "github.com/nyaruka/phonenumbers/v2",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "2.0.0"
+            },
+            {
+              "fixed": "2.0.4"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/nyaruka/phonenumbers/v2",
+            "symbols": [
+              "CanBeInternationallyDialled",
+              "Format",
+              "FormatByPattern",
+              "FormatInOriginalFormat",
+              "FormatNationalNumberWithCarrierCode",
+              "FormatNationalNumberWithPreferredCarrierCode",
+              "FormatNumberForMobileDialing",
+              "FormatOutOfCountryCallingNumber",
+              "FormatOutOfCountryKeepingAlphaChars",
+              "GetExpectedCost",
+              "GetExpectedCostForRegion",
+              "GetInvalidExampleNumber",
+              "GetLengthOfGeographicalAreaCode",
+              "GetLengthOfNationalDestinationCode",
+              "GetNationalSignificantNumber",
+              "GetNumberType",
+              "GetRegionCodeForNumber",
+              "IsCarrierSpecific",
+              "IsCarrierSpecificForRegion",
+              "IsNumberGeographical",
+              "IsPossibleNumber",
+              "IsPossibleNumberForType",
+              "IsPossibleNumberForTypeWithReason",
+              "IsPossibleNumberFromRegion",
+              "IsPossibleNumberWithReason",
+              "IsPossibleShortNumber",
+              "IsPossibleShortNumberForRegion",
+              "IsSmsServiceForRegion",
+              "IsValidNumber",
+              "IsValidNumberForRegion",
+              "IsValidShortNumber",
+              "IsValidShortNumberForRegion",
+              "Leniency.Verify",
+              "TruncateTooLongNumber"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/nyaruka/phonenumbers/security/advisories/GHSA-4h7c-rcfg-mqmw"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/nyaruka/phonenumbers/commit/be30c4cfc1ff5ff9b9213fadaee54e12a5e55a1c"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/nyaruka/phonenumbers/commit/f8908146a0f52100a499a3e940a6243a1d5b1a6a"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/nyaruka/phonenumbers/pull/269"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/nyaruka/phonenumbers/releases/tag/v1.8.1"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/nyaruka/phonenumbers/releases/tag/v2.0.4"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7099",
+    "review_status": "REVIEWED"
+  }
+}
