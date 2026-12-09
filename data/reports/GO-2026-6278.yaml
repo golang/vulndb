@@ -44,7 +44,15 @@ modules:
             - proxy_envOnce.Get
             - proxy_socks5.Dial
             - truncWriter.Write
-summary: Gorilla WebSocket Uses Cryptographically Weak PRNG for WebSocket Mask Key in github.com/gorilla/websocket
+summary: |-
+    WITHDRAWN: Gorilla WebSocket Uses Cryptographically Weak PRNG for WebSocket Mask
+    Key in github.com/gorilla/websocket
+description: |-
+    (This report has been withdrawn with reason: "GHSA-w67g-5rqw-f597 is an invalid
+    third-party advisory with no CVE and inaccurate version bounds; RFC 6455 client
+    masking mitigates proxy cache poisoning by untrusted browser scripts rather than
+    Go clients, and Go 1.20+ auto-seeds math/rand per process").
+withdrawn: "2026-12-09T18:45:06Z"
 ghsas:
     - GHSA-w67g-5rqw-f597
 references:
