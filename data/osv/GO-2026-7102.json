@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7102",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-115761",
+    "GHSA-hcvx-6gpv-2x44"
+  ],
+  "summary": "Terragrunt: Provider-cache server /downloads route bypasses bearer-token auth and injects registry credentials into attacker-directed requests (confused deputy / SSRF) in github.com/gruntwork-io/terragrunt",
+  "details": "Terragrunt: Provider-cache server /downloads route bypasses bearer-token auth and injects registry credentials into attacker-directed requests (confused deputy / SSRF) in github.com/gruntwork-io/terragrunt",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/gruntwork-io/terragrunt",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.1.2"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {}
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/gruntwork-io/terragrunt/security/advisories/GHSA-hcvx-6gpv-2x44"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115761"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/gruntwork-io/terragrunt/commit/6ce29a980397e9477df3ecbf23b89b171f8b52d9"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/gruntwork-io/terragrunt/pull/6547"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/gruntwork-io/terragrunt/releases/tag/v1.1.2"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7102",
+    "review_status": "UNREVIEWED"
+  }
+}

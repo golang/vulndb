@@ -1,0 +1,22 @@
+id: GO-2026-7101
+modules:
+    - module: github.com/versity/versitygw
+      versions:
+        - fixed: 1.7.0
+      vulnerable_at: 1.6.0
+summary: |-
+    Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind
+    extraction of user secret keys in github.com/versity/versitygw
+cves:
+    - CVE-2026-64854
+ghsas:
+    - GHSA-h9jm-vfr6-ppcp
+references:
+    - advisory: https://github.com/versity/versitygw/security/advisories/GHSA-h9jm-vfr6-ppcp
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-64854
+    - fix: https://github.com/versity/versitygw/commit/9ac52cd5c7fe210db5d2323f7cff65d3c76c9f6e
+    - web: https://github.com/versity/versitygw/releases/tag/v1.7.0
+source:
+    id: GHSA-h9jm-vfr6-ppcp
+    created: 2026-12-08T13:10:13.067794-05:00
+review_status: UNREVIEWED

@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7101",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-64854",
+    "GHSA-h9jm-vfr6-ppcp"
+  ],
+  "summary": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys in github.com/versity/versitygw",
+  "details": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys in github.com/versity/versitygw",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/versity/versitygw",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.7.0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {}
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/versity/versitygw/security/advisories/GHSA-h9jm-vfr6-ppcp"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64854"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/versity/versitygw/commit/9ac52cd5c7fe210db5d2323f7cff65d3c76c9f6e"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/versity/versitygw/releases/tag/v1.7.0"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7101",
+    "review_status": "UNREVIEWED"
+  }
+}
