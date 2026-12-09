@@ -2,7 +2,14 @@ id: GO-2025-3678
 modules:
     - module: github.com/briansmith/ring
       vulnerable_at: 0.0.0-20250507214332-a041a759cf79
-summary: 'Ring: some aes functions may panic when overflow checking is enabled in ring in github.com/briansmith/ring'
+      skip_lint: true
+summary: |-
+    WITHDRAWN: Ring: some aes functions may panic when overflow checking is enabled
+    in ring in github.com/briansmith/ring
+description: |-
+    (This report has been withdrawn with reason: "Does not affect Go code;
+    github.com/briansmith/ring is a Rust cryptography library (RUSTSEC-2025-0009)").
+withdrawn: "2026-12-09T22:56:49Z"
 cves:
     - CVE-2025-4432
 references:
