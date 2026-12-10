@@ -1,0 +1,27 @@
+id: GO-2026-7115
+modules:
+    - module: github.com/imgproxy/imgproxy/v3
+      versions:
+        - introduced: 3.6.0
+      vulnerable_at: 3.31.4
+    - module: github.com/imgproxy/imgproxy/v4
+      versions:
+        - fixed: 4.0.12
+      vulnerable_at: 4.0.11
+summary: |-
+    imgproxy: SVG sanitizer bypass: javascript: href on anchor elements survives
+    sanitization in github.com/imgproxy/imgproxy
+cves:
+    - CVE-2026-115583
+ghsas:
+    - GHSA-96f3-j94p-x9jv
+references:
+    - advisory: https://github.com/imgproxy/imgproxy/security/advisories/GHSA-96f3-j94p-x9jv
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-115583
+    - fix: https://github.com/imgproxy/imgproxy/commit/7196b819d7151f6575fe60c7ae49599baf4d1de1
+    - fix: https://github.com/imgproxy/imgproxy/pull/1702
+    - web: https://github.com/imgproxy/imgproxy/releases/tag/v4.0.12
+source:
+    id: GHSA-96f3-j94p-x9jv
+    created: 2026-12-10T13:57:38.599071-05:00
+review_status: UNREVIEWED

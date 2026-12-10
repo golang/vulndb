@@ -1,0 +1,21 @@
+id: GO-2026-7114
+modules:
+    - module: github.com/imgproxy/imgproxy/v4
+      versions:
+        - fixed: 4.0.12
+      vulnerable_at: 4.0.11
+summary: 'imgproxy: custom BMP loader heap buffer overflow causes remote process crash in github.com/imgproxy/imgproxy/v4'
+cves:
+    - CVE-2026-115581
+ghsas:
+    - GHSA-55vq-g34m-xp8f
+references:
+    - advisory: https://github.com/imgproxy/imgproxy/security/advisories/GHSA-55vq-g34m-xp8f
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-115581
+    - fix: https://github.com/imgproxy/imgproxy/commit/60d367c8deb20aa514afeb8f7b21cef7e53085ed
+    - fix: https://github.com/imgproxy/imgproxy/pull/1695
+    - web: https://github.com/imgproxy/imgproxy/releases/tag/v4.0.12
+source:
+    id: GHSA-55vq-g34m-xp8f
+    created: 2026-12-10T13:57:50.151644-05:00
+review_status: UNREVIEWED

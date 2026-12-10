@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7114",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-115581",
+    "GHSA-55vq-g34m-xp8f"
+  ],
+  "summary": "imgproxy: custom BMP loader heap buffer overflow causes remote process crash in github.com/imgproxy/imgproxy/v4",
+  "details": "imgproxy: custom BMP loader heap buffer overflow causes remote process crash in github.com/imgproxy/imgproxy/v4",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/imgproxy/imgproxy/v4",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "4.0.12"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {}
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/imgproxy/imgproxy/security/advisories/GHSA-55vq-g34m-xp8f"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115581"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/imgproxy/imgproxy/commit/60d367c8deb20aa514afeb8f7b21cef7e53085ed"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/imgproxy/imgproxy/pull/1695"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/imgproxy/imgproxy/releases/tag/v4.0.12"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7114",
+    "review_status": "UNREVIEWED"
+  }
+}
