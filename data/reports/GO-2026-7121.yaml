@@ -1,0 +1,36 @@
+id: GO-2026-7121
+modules:
+    - module: github.com/zalando/skipper
+      versions:
+        - fixed: 0.27.59
+      vulnerable_at: 0.27.58
+      packages:
+        - package: github.com/zalando/skipper/filters/auth
+          symbols:
+            - loginRedirectWithOverride
+            - grantCallbackFilter.Request
+            - grantCallbackFilter.exchangeAccessToken
+            - tokenOidcFilter.doOauthRedirect
+            - tokenOidcFilter.getCallbackState
+          derived_symbols:
+            - grantFilter.Request
+            - tokenOidcFilter.Request
+summary: OAuth2 grant and OIDC login CSRF via unbound state in github.com/zalando/skipper
+description: |-
+    Skipper's oauthGrant and oauthOidc* filters do not bind the OAuth2 or OIDC
+    login flow state to the user agent, allowing login CSRF. An attacker who
+    initiates a login flow can hand a victim a crafted callback URL that logs the
+    victim into the attacker's account.
+ghsas:
+    - GHSA-7g9f-57qp-jhgx
+credits:
+    - kanywst
+references:
+    - advisory: https://github.com/zalando/skipper/security/advisories/GHSA-7g9f-57qp-jhgx
+    - fix: https://github.com/zalando/skipper/commit/19f9edfdf7f42ba7692217ac1e09dc346e20abe7
+    - web: https://github.com/zalando/skipper/pull/4195
+    - web: https://github.com/zalando/skipper/releases/tag/v0.27.59
+source:
+    id: go-security-team
+    created: 2026-12-10T13:57:30.45047-05:00
+review_status: REVIEWED

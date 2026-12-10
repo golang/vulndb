@@ -1,0 +1,41 @@
+id: GO-2026-7120
+modules:
+    - module: github.com/envoyproxy/ai-gateway
+      versions:
+        - introduced: 0.5.0-rc1
+        - fixed: 1.2.0-rc1
+      vulnerable_at: 1.1.0
+      packages:
+        - package: github.com/envoyproxy/ai-gateway/internal/controller
+          symbols:
+            - mcpConfig
+          derived_symbols:
+            - GatewayController.Reconcile
+        - package: github.com/envoyproxy/ai-gateway/internal/mcpproxy
+          symbols:
+            - mcpRequestContext.newAuthzContext
+            - mcpRequestContext.authorizeRequest
+summary: MCP authorization trusts unverified JWT claims without OAuth in github.com/envoyproxy/ai-gateway
+description: |-
+    The MCP authorization filter parses bearer JWT claims and scopes via
+    ParseUnverified even when SecurityPolicy.OAuth is not configured to
+    cryptographically validate tokens in Envoy. If an MCPRoute uses JWT claims or
+    scopes in authorization or backend selector rules without OAuth enabled, an
+    attacker can forge an unsigned token with arbitrary claims or scopes to bypass
+    authorization.
+ghsas:
+    - GHSA-q522-4f3c-h4g8
+credits:
+    - taylorodell
+    - kanywst
+    - EQSTLab
+    - nacx
+references:
+    - advisory: https://github.com/theagentrouter/agent-router/security/advisories/GHSA-q522-4f3c-h4g8
+    - fix: https://github.com/theagentrouter/agent-router/commit/32add09382ed7e6cbdd0c20b278b1a1c128a578a
+    - web: https://github.com/theagentrouter/agent-router/pull/2742
+    - web: https://github.com/theagentrouter/agent-router/releases/tag/v1.2.0
+source:
+    id: go-security-team
+    created: 2026-12-10T13:57:31.745383-05:00
+review_status: REVIEWED

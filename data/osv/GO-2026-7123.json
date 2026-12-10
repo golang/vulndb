@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7123",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-5q99-9mgg-pcwh"
+  ],
+  "summary": "IdP-initiated SAML assertion replay via unsigned Response ID in github.com/teamhanko/hanko/backend",
+  "details": "Hanko's IdP-initiated SAML callback handler tracks replay protection using the ID attribute of the outer Response envelope instead of the signed assertion's ID, checks unsolicited status from the envelope's InResponseTo attribute, and queries saml_idp_initiated_requests using a nonexistent idp_entity_id column while discarding the query error. When an IdP signs assertions individually rather than the outer Response envelope, an attacker with a captured SAML assertion can modify the unsigned Response ID to replay the assertion and obtain a new session token.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/teamhanko/hanko/backend",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "1.4.0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/teamhanko/hanko/backend/ee/saml",
+            "symbols": [
+              "Handler.CallbackPost",
+              "Handler.callbackPostIdPInitiated"
+            ]
+          },
+          {
+            "path": "github.com/teamhanko/hanko/backend/persistence",
+            "symbols": [
+              "samlIDPInitiatedRequestPersister.GetByResponseIDAndIssuer"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": {
+        "name": "github.com/teamhanko/hanko/backend/v2",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/teamhanko/hanko/backend/v2/ee/saml",
+            "symbols": [
+              "Handler.CallbackPost",
+              "Handler.callbackPostIdPInitiated"
+            ]
+          },
+          {
+            "path": "github.com/teamhanko/hanko/backend/v2/persistence",
+            "symbols": [
+              "samlIDPInitiatedRequestPersister.GetByResponseIDAndIssuer"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": {
+        "name": "github.com/teamhanko/hanko/backend/v3",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.2.0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/teamhanko/hanko/backend/v3/handler",
+            "symbols": [
+              "Handler.CallbackPost",
+              "Handler.callbackPostIdPInitiated"
+            ]
+          },
+          {
+            "path": "github.com/teamhanko/hanko/backend/v3/persistence",
+            "symbols": [
+              "samlIDPInitiatedRequestPersister.GetByResponseIDAndIssuer"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/teamhanko/hanko/security/advisories/GHSA-5q99-9mgg-pcwh"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/teamhanko/hanko/commit/7f08a612a8bc3aba4c0de27dfa624e9d1dd82ea7"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/teamhanko/hanko/releases/tag/backend/v3.2.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "kanywst"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7123",
+    "review_status": "REVIEWED"
+  }
+}

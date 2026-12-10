@@ -1,0 +1,32 @@
+id: GO-2026-7119
+modules:
+    - module: github.com/envoyproxy/ai-gateway
+      versions:
+        - introduced: 0.5.0-rc1
+        - fixed: 1.2.0-rc1
+      vulnerable_at: 1.1.0
+      packages:
+        - package: github.com/envoyproxy/ai-gateway/internal/mcpproxy
+          symbols:
+            - mcpRequestContext.authorizeRequestWith
+summary: CEL evaluation errors in MCP authorization bypass deny rules in github.com/envoyproxy/ai-gateway
+description: |-
+    When evaluating CEL authorization policies on MCP routes, runtime evaluation
+    errors in authorizeRequestWith are logged and skipped rather than causing the
+    request to be denied. Attackers can craft requests that trigger CEL evaluation
+    failures to bypass Deny authorization rules and invoke restricted MCP tools.
+ghsas:
+    - GHSA-qcwp-vgvh-h3cm
+credits:
+    - PraveenKumarInjam
+    - kanywst
+    - nacx
+references:
+    - advisory: https://github.com/theagentrouter/agent-router/security/advisories/GHSA-qcwp-vgvh-h3cm
+    - fix: https://github.com/theagentrouter/agent-router/commit/ec0f9817114f4927331a1e3b2e4af2c2c1627495
+    - web: https://github.com/theagentrouter/agent-router/pull/2741
+    - web: https://github.com/theagentrouter/agent-router/releases/tag/v1.2.0
+source:
+    id: go-security-team
+    created: 2026-12-10T13:57:33.976172-05:00
+review_status: REVIEWED

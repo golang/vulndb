@@ -1,0 +1,30 @@
+id: GO-2026-7122
+modules:
+    - module: github.com/zalando/skipper
+      versions:
+        - fixed: 0.27.60
+      vulnerable_at: 0.27.59
+      packages:
+        - package: github.com/zalando/skipper/filters/auth
+          symbols:
+            - tokenIntrospectionSpec.CreateFilter
+summary: Shared token introspection client credentials across routes in github.com/zalando/skipper
+description: |-
+    In Skipper's token introspection filter, issuerAuthClient is keyed only by the
+    issuer URL rather than by issuer and client ID. Routes on the same issuer
+    overwrite and share the client credentials of the last-created route, causing
+    routes to introspect tokens with another route's credentials or without
+    authentication when secure and non-secure introspection filters are mixed.
+ghsas:
+    - GHSA-v9vv-w45w-rppw
+credits:
+    - kanywst
+references:
+    - advisory: https://github.com/zalando/skipper/security/advisories/GHSA-v9vv-w45w-rppw
+    - fix: https://github.com/zalando/skipper/commit/2e3122573e40a34d707cc0e5c6c648aa9875ae28
+    - web: https://github.com/zalando/skipper/pull/4196
+    - web: https://github.com/zalando/skipper/releases/tag/v0.27.60
+source:
+    id: go-security-team
+    created: 2026-12-10T13:57:29.198621-05:00
+review_status: REVIEWED

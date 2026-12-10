@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7124",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-xp5w-5hxg-r7wq"
+  ],
+  "summary": "Missing bind permission check on ClusterCachedResourceEndpointSlice in github.com/kcp-dev/kcp",
+  "details": "When the alpha CacheAPIs feature gate is enabled, kcp does not enforce a bind permission check when creating a ClusterCachedResourceEndpointSlice referencing a ClusterCachedResource in another workspace. A user who can create workspaces can reference another workspace's ClusterCachedResource by path and name and read its replicated objects without permission in the target workspace.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/kcp-dev/kcp",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.29.0"
+            },
+            {
+              "fixed": "0.33.4"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/kcp-dev/kcp/pkg/admission",
+            "symbols": [
+              "RegisterAllKcpAdmissionPlugins"
+            ]
+          },
+          {
+            "path": "github.com/kcp-dev/kcp/pkg/reconciler/apis/replicateclusterrole",
+            "symbols": [
+              "HasBindOrContentRule"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/kcp-dev/kcp/security/advisories/GHSA-xp5w-5hxg-r7wq"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/kcp-dev/kcp/commit/bf0c87c8c3f11f9ab16facdc7887f1b2f8cd572e"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/kcp-dev/kcp/commit/d3c8f1e50d90e86689f0a5b76cc56c9173e42a25"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/kcp-dev/kcp/pull/4523"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/kcp-dev/kcp/pull/4529"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/kcp-dev/kcp/releases/tag/v0.33.4"
+    }
+  ],
+  "credits": [
+    {
+      "name": "kanywst"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7124",
+    "review_status": "REVIEWED"
+  }
+}

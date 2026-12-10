@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7120",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-q522-4f3c-h4g8"
+  ],
+  "summary": "MCP authorization trusts unverified JWT claims without OAuth in github.com/envoyproxy/ai-gateway",
+  "details": "The MCP authorization filter parses bearer JWT claims and scopes via ParseUnverified even when SecurityPolicy.OAuth is not configured to cryptographically validate tokens in Envoy. If an MCPRoute uses JWT claims or scopes in authorization or backend selector rules without OAuth enabled, an attacker can forge an unsigned token with arbitrary claims or scopes to bypass authorization.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/envoyproxy/ai-gateway",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.5.0-rc1"
+            },
+            {
+              "fixed": "1.2.0-rc1"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/envoyproxy/ai-gateway/internal/controller",
+            "symbols": [
+              "GatewayController.Reconcile",
+              "mcpConfig"
+            ]
+          },
+          {
+            "path": "github.com/envoyproxy/ai-gateway/internal/mcpproxy",
+            "symbols": [
+              "mcpRequestContext.authorizeRequest",
+              "mcpRequestContext.newAuthzContext"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/theagentrouter/agent-router/security/advisories/GHSA-q522-4f3c-h4g8"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/theagentrouter/agent-router/commit/32add09382ed7e6cbdd0c20b278b1a1c128a578a"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/theagentrouter/agent-router/pull/2742"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/theagentrouter/agent-router/releases/tag/v1.2.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "taylorodell"
+    },
+    {
+      "name": "kanywst"
+    },
+    {
+      "name": "EQSTLab"
+    },
+    {
+      "name": "nacx"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7120",
+    "review_status": "REVIEWED"
+  }
+}

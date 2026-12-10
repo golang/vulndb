@@ -1,0 +1,34 @@
+id: GO-2026-7125
+modules:
+    - module: github.com/authzed/spicedb
+      versions:
+        - fixed: 1.55.0
+      vulnerable_at: 1.54.0
+      packages:
+        - package: github.com/authzed/spicedb/pkg/caveats/types
+          symbols:
+            - ParseIPAddress
+          derived_symbols:
+            - MustParseIPAddress
+            - VariableType.ConvertValue
+summary: |-
+    Improper IPv4-mapped IPv6 handling in in_cidr caveat in
+    github.com/authzed/spicedb
+description: |-
+    SpiceDB's ParseIPAddress does not unmap IPv4-mapped IPv6 addresses, causing the
+    in_cidr caveat function to treat IPv4-mapped IPv6 addresses differently from
+    dotted IPv4 addresses. Schemas that negate in_cidr or rely on IP deny-lists in
+    caveats can be bypassed using IPv4-mapped IPv6 notation.
+ghsas:
+    - GHSA-5784-6qcr-48fq
+credits:
+    - kanywst
+references:
+    - advisory: https://github.com/authzed/spicedb/security/advisories/GHSA-5784-6qcr-48fq
+    - fix: https://github.com/authzed/spicedb/commit/4bb1d7b3e1029e94551cda04f217029e2f987c97
+    - fix: https://github.com/authzed/spicedb/pull/3184
+    - web: https://github.com/authzed/spicedb/releases/tag/v1.56.0
+source:
+    id: go-security-team
+    created: 2026-12-10T13:57:21.966031-05:00
+review_status: REVIEWED

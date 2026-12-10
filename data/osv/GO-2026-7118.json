@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7118",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-g6qh-g3pq-5cpm"
+  ],
+  "summary": "Included HTTPProxy path prefix escape via regex alternation in github.com/projectcontour/contour",
+  "details": "When a root HTTPProxy delegates a path prefix to a child HTTPProxy, Contour merges the parent prefix with the child route's regex condition by direct concatenation without escaping regex metacharacters in the prefix or wrapping the child regex in a non-capturing group. A child HTTPProxy can use regex alternation (|) to match paths outside its delegated prefix and receive requests intended for other routes on the same virtual host.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/projectcontour/contour",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "1.26.0"
+            },
+            {
+              "fixed": "1.33.8"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/projectcontour/contour/internal/dag",
+            "symbols": [
+              "HTTPProxyProcessor.Run",
+              "mergePathMatchConditions"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/projectcontour/contour/security/advisories/GHSA-g6qh-g3pq-5cpm"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/projectcontour/contour/commit/6039cd57f58f66a5d4a57d53c5df23ba49363d8d"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/projectcontour/contour/commit/cb3cdfab19a6d75a1113001f8f5801ec8dfcf931"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/projectcontour/contour/releases/tag/v1.33.8"
+    }
+  ],
+  "credits": [
+    {
+      "name": "kanywst"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7118",
+    "review_status": "REVIEWED"
+  }
+}

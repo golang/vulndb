@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7119",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-qcwp-vgvh-h3cm"
+  ],
+  "summary": "CEL evaluation errors in MCP authorization bypass deny rules in github.com/envoyproxy/ai-gateway",
+  "details": "When evaluating CEL authorization policies on MCP routes, runtime evaluation errors in authorizeRequestWith are logged and skipped rather than causing the request to be denied. Attackers can craft requests that trigger CEL evaluation failures to bypass Deny authorization rules and invoke restricted MCP tools.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/envoyproxy/ai-gateway",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.5.0-rc1"
+            },
+            {
+              "fixed": "1.2.0-rc1"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/envoyproxy/ai-gateway/internal/mcpproxy",
+            "symbols": [
+              "mcpRequestContext.authorizeRequestWith"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/theagentrouter/agent-router/security/advisories/GHSA-qcwp-vgvh-h3cm"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/theagentrouter/agent-router/commit/ec0f9817114f4927331a1e3b2e4af2c2c1627495"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/theagentrouter/agent-router/pull/2741"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/theagentrouter/agent-router/releases/tag/v1.2.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "PraveenKumarInjam"
+    },
+    {
+      "name": "kanywst"
+    },
+    {
+      "name": "nacx"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7119",
+    "review_status": "REVIEWED"
+  }
+}

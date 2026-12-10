@@ -1,0 +1,36 @@
+id: GO-2026-7118
+modules:
+    - module: github.com/projectcontour/contour
+      versions:
+        - introduced: 1.26.0
+        - fixed: 1.33.8
+      vulnerable_at: 1.33.7
+      packages:
+        - package: github.com/projectcontour/contour/internal/dag
+          symbols:
+            - mergePathMatchConditions
+          derived_symbols:
+            - HTTPProxyProcessor.Run
+summary: |-
+    Included HTTPProxy path prefix escape via regex alternation in
+    github.com/projectcontour/contour
+description: |-
+    When a root HTTPProxy delegates a path prefix to a child HTTPProxy, Contour
+    merges the parent prefix with the child route's regex condition by direct
+    concatenation without escaping regex metacharacters in the prefix or wrapping
+    the child regex in a non-capturing group. A child HTTPProxy can use regex
+    alternation (|) to match paths outside its delegated prefix and receive
+    requests intended for other routes on the same virtual host.
+ghsas:
+    - GHSA-g6qh-g3pq-5cpm
+credits:
+    - kanywst
+references:
+    - advisory: https://github.com/projectcontour/contour/security/advisories/GHSA-g6qh-g3pq-5cpm
+    - fix: https://github.com/projectcontour/contour/commit/6039cd57f58f66a5d4a57d53c5df23ba49363d8d
+    - fix: https://github.com/projectcontour/contour/commit/cb3cdfab19a6d75a1113001f8f5801ec8dfcf931
+    - web: https://github.com/projectcontour/contour/releases/tag/v1.33.8
+source:
+    id: go-security-team
+    created: 2026-12-10T13:57:35.283824-05:00
+review_status: REVIEWED

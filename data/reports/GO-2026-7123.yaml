@@ -1,0 +1,61 @@
+id: GO-2026-7123
+modules:
+    - module: github.com/teamhanko/hanko/backend
+      versions:
+        - introduced: 1.4.0
+      vulnerable_at: 1.5.2
+      packages:
+        - package: github.com/teamhanko/hanko/backend/ee/saml
+          symbols:
+            - Handler.callbackPostIdPInitiated
+          derived_symbols:
+            - Handler.CallbackPost
+        - package: github.com/teamhanko/hanko/backend/persistence
+          symbols:
+            - samlIDPInitiatedRequestPersister.GetByResponseIDAndIssuer
+    - module: github.com/teamhanko/hanko/backend/v2
+      vulnerable_at: 2.7.0
+      packages:
+        - package: github.com/teamhanko/hanko/backend/v2/ee/saml
+          symbols:
+            - Handler.callbackPostIdPInitiated
+          derived_symbols:
+            - Handler.CallbackPost
+        - package: github.com/teamhanko/hanko/backend/v2/persistence
+          symbols:
+            - samlIDPInitiatedRequestPersister.GetByResponseIDAndIssuer
+    - module: github.com/teamhanko/hanko/backend/v3
+      versions:
+        - fixed: 3.2.0
+      vulnerable_at: 3.1.2
+      packages:
+        - package: github.com/teamhanko/hanko/backend/v3/handler
+          symbols:
+            - Handler.callbackPostIdPInitiated
+          derived_symbols:
+            - Handler.CallbackPost
+        - package: github.com/teamhanko/hanko/backend/v3/persistence
+          symbols:
+            - samlIDPInitiatedRequestPersister.GetByResponseIDAndIssuer
+summary: IdP-initiated SAML assertion replay via unsigned Response ID in github.com/teamhanko/hanko/backend
+description: |-
+    Hanko's IdP-initiated SAML callback handler tracks replay protection using the
+    ID attribute of the outer Response envelope instead of the signed assertion's
+    ID, checks unsolicited status from the envelope's InResponseTo attribute, and
+    queries saml_idp_initiated_requests using a nonexistent idp_entity_id column
+    while discarding the query error. When an IdP signs assertions individually
+    rather than the outer Response envelope, an attacker with a captured SAML
+    assertion can modify the unsigned Response ID to replay the assertion and obtain
+    a new session token.
+ghsas:
+    - GHSA-5q99-9mgg-pcwh
+credits:
+    - kanywst
+references:
+    - advisory: https://github.com/teamhanko/hanko/security/advisories/GHSA-5q99-9mgg-pcwh
+    - fix: https://github.com/teamhanko/hanko/commit/7f08a612a8bc3aba4c0de27dfa624e9d1dd82ea7
+    - web: https://github.com/teamhanko/hanko/releases/tag/backend/v3.2.0
+source:
+    id: go-security-team
+    created: 2026-12-10T13:57:25.006146-05:00
+review_status: REVIEWED
