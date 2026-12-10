@@ -7,43 +7,9 @@
     "CVE-2026-46377",
     "GHSA-m5j3-4634-c2vq"
   ],
-  "summary": "Dasel: Index-out-of-range panic in dasel selector lexer on trailing backslash in quoted string in github.com/tomwright/dasel",
-  "details": "Dasel: Index-out-of-range panic in dasel selector lexer on trailing backslash in quoted string in github.com/tomwright/dasel",
+  "summary": "Index-out-of-range panic in selector lexer on trailing backslash in quoted string in github.com/tomwright/dasel/v3",
+  "details": "When tokenizing a quoted string whose final character is a backslash, Tokenizer.parseCurRune advances past the end of the input without a bounds check, causing an index-out-of-range panic instead of returning an error.",
   "affected": [
-    {
-      "package": {
-        "name": "github.com/tomwright/dasel",
-        "ecosystem": "Go"
-      },
-      "ranges": [
-        {
-          "type": "SEMVER",
-          "events": [
-            {
-              "introduced": "0"
-            }
-          ]
-        }
-      ],
-      "ecosystem_specific": {}
-    },
-    {
-      "package": {
-        "name": "github.com/tomwright/dasel/v2",
-        "ecosystem": "Go"
-      },
-      "ranges": [
-        {
-          "type": "SEMVER",
-          "events": [
-            {
-              "introduced": "0"
-            }
-          ]
-        }
-      ],
-      "ecosystem_specific": {}
-    },
     {
       "package": {
         "name": "github.com/tomwright/dasel/v3",
@@ -55,21 +21,39 @@
           "events": [
             {
               "introduced": "3.0.0"
+            },
+            {
+              "fixed": "3.10.1"
             }
           ]
         }
       ],
-      "ecosystem_specific": {}
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/tomwright/dasel/v3/selector/lexer",
+            "symbols": [
+              "Tokenizer.Next",
+              "Tokenizer.Tokenize",
+              "Tokenizer.parseCurRune"
+            ]
+          }
+        ]
+      }
     }
   ],
   "references": [
     {
       "type": "ADVISORY",
       "url": "https://github.com/TomWright/dasel/security/advisories/GHSA-m5j3-4634-c2vq"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/TomWright/dasel/commit/5fc1172287df89860caf139b146007d7ed12178c"
     }
   ],
   "database_specific": {
     "url": "https://pkg.go.dev/vuln/GO-2026-5491",
-    "review_status": "UNREVIEWED"
+    "review_status": "REVIEWED"
   }
 }

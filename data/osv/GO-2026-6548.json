@@ -7,43 +7,9 @@
     "CVE-2026-62866",
     "GHSA-65gg-g7rw-6cpc"
   ],
-  "summary": "Dasel: Selector lexer panics on trailing whitespace in `parseCurRune` in github.com/tomwright/dasel",
-  "details": "Dasel: Selector lexer panics on trailing whitespace in `parseCurRune` in github.com/tomwright/dasel",
+  "summary": "Index-out-of-range panic in selector lexer on trailing whitespace in github.com/tomwright/dasel/v3",
+  "details": "When tokenizing selector input ending with whitespace, Tokenizer.parseCurRune advances past the end of the input while skipping whitespace and indexes past the slice bounds, causing a panic.",
   "affected": [
-    {
-      "package": {
-        "name": "github.com/tomwright/dasel",
-        "ecosystem": "Go"
-      },
-      "ranges": [
-        {
-          "type": "SEMVER",
-          "events": [
-            {
-              "introduced": "0"
-            }
-          ]
-        }
-      ],
-      "ecosystem_specific": {}
-    },
-    {
-      "package": {
-        "name": "github.com/tomwright/dasel/v2",
-        "ecosystem": "Go"
-      },
-      "ranges": [
-        {
-          "type": "SEMVER",
-          "events": [
-            {
-              "introduced": "0"
-            }
-          ]
-        }
-      ],
-      "ecosystem_specific": {}
-    },
     {
       "package": {
         "name": "github.com/tomwright/dasel/v3",
@@ -62,7 +28,18 @@
           ]
         }
       ],
-      "ecosystem_specific": {}
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/tomwright/dasel/v3/selector/lexer",
+            "symbols": [
+              "Tokenizer.Next",
+              "Tokenizer.Tokenize",
+              "Tokenizer.parseCurRune"
+            ]
+          }
+        ]
+      }
     }
   ],
   "references": [
@@ -71,11 +48,7 @@
       "url": "https://github.com/TomWright/dasel/security/advisories/GHSA-65gg-g7rw-6cpc"
     },
     {
-      "type": "ADVISORY",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-62866"
-    },
-    {
-      "type": "WEB",
+      "type": "FIX",
       "url": "https://github.com/TomWright/dasel/commit/eee03aec28d4a33d6138098d065b7b37b85e3c55"
     },
     {
@@ -85,6 +58,6 @@
   ],
   "database_specific": {
     "url": "https://pkg.go.dev/vuln/GO-2026-6548",
-    "review_status": "UNREVIEWED"
+    "review_status": "REVIEWED"
   }
 }

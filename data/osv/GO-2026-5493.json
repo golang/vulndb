@@ -7,43 +7,9 @@
     "CVE-2026-46378",
     "GHSA-m6xr-fvfg-5g64"
   ],
-  "summary": "Dasel: Denial of service in dasel selector lexer due to infinite loop on unterminated regex literal in github.com/tomwright/dasel",
-  "details": "Dasel: Denial of service in dasel selector lexer due to infinite loop on unterminated regex literal in github.com/tomwright/dasel",
+  "summary": "Infinite loop in selector lexer on unterminated regex literal in github.com/tomwright/dasel/v3",
+  "details": "When tokenizing an unterminated regex literal, Tokenizer.parseCurRune loops indefinitely waiting for a closing slash instead of checking for end of input, resulting in denial of service.",
   "affected": [
-    {
-      "package": {
-        "name": "github.com/tomwright/dasel",
-        "ecosystem": "Go"
-      },
-      "ranges": [
-        {
-          "type": "SEMVER",
-          "events": [
-            {
-              "introduced": "0"
-            }
-          ]
-        }
-      ],
-      "ecosystem_specific": {}
-    },
-    {
-      "package": {
-        "name": "github.com/tomwright/dasel/v2",
-        "ecosystem": "Go"
-      },
-      "ranges": [
-        {
-          "type": "SEMVER",
-          "events": [
-            {
-              "introduced": "0"
-            }
-          ]
-        }
-      ],
-      "ecosystem_specific": {}
-    },
     {
       "package": {
         "name": "github.com/tomwright/dasel/v3",
@@ -62,7 +28,18 @@
           ]
         }
       ],
-      "ecosystem_specific": {}
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/tomwright/dasel/v3/selector/lexer",
+            "symbols": [
+              "Tokenizer.Next",
+              "Tokenizer.Tokenize",
+              "Tokenizer.parseCurRune"
+            ]
+          }
+        ]
+      }
     }
   ],
   "references": [
@@ -71,12 +48,12 @@
       "url": "https://github.com/TomWright/dasel/security/advisories/GHSA-m6xr-fvfg-5g64"
     },
     {
-      "type": "WEB",
+      "type": "FIX",
       "url": "https://github.com/TomWright/dasel/commit/95f8dd3af12958bf6ca2a737b3ec0267280f86ed"
     }
   ],
   "database_specific": {
     "url": "https://pkg.go.dev/vuln/GO-2026-5493",
-    "review_status": "UNREVIEWED"
+    "review_status": "REVIEWED"
   }
 }
