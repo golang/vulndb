@@ -1,0 +1,32 @@
+id: GO-2026-7130
+modules:
+    - module: github.com/akuity/kargo
+      versions:
+        - introduced: 0.1.0
+        - fixed: 1.9.10
+        - introduced: 1.10.0
+        - fixed: 1.10.9
+        - introduced: 1.11.0
+        - fixed: 1.11.12
+      vulnerable_at: 1.11.11
+summary: 'Kargo: Privilege escalation via Generic Resource Creation API Endpoints in github.com/akuity/kargo'
+cves:
+    - CVE-2026-77624
+ghsas:
+    - GHSA-xx8h-gw9m-m95p
+references:
+    - advisory: https://github.com/akuity/kargo/security/advisories/GHSA-xx8h-gw9m-m95p
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-77624
+    - fix: https://github.com/akuity/kargo/commit/07183012e350cf8c3921574c26aeda8e6dd944ec
+    - fix: https://github.com/akuity/kargo/commit/30fe13615e2a826b4d1d3dd3452737644ceb14a9
+    - fix: https://github.com/akuity/kargo/commit/61a0cb831366ffc96594863bc9b1d8acf899d3da
+    - fix: https://github.com/akuity/kargo/commit/fdacc01420b24878eabf54ba7a9ee8d6b8b2e900
+    - fix: https://github.com/akuity/kargo/pull/8207
+    - web: https://github.com/akuity/kargo/releases/tag/v1.10.9
+    - web: https://github.com/akuity/kargo/releases/tag/v1.11.12
+    - web: https://github.com/akuity/kargo/releases/tag/v1.12.0
+    - web: https://github.com/akuity/kargo/releases/tag/v1.9.10
+source:
+    id: GHSA-xx8h-gw9m-m95p
+    created: 2026-12-11T10:19:58.856077-05:00
+review_status: UNREVIEWED

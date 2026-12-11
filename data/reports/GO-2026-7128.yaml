@@ -1,0 +1,34 @@
+id: GO-2026-7128
+modules:
+    - module: github.com/akuity/kargo
+      versions:
+        - introduced: 0.1.0
+        - fixed: 1.9.10
+        - introduced: 1.10.0
+        - fixed: 1.10.9
+        - introduced: 1.11.0
+        - fixed: 1.11.12
+      vulnerable_at: 1.11.11
+summary: |-
+    Kargo: Missing Authorization Vulnerability in Generic Resource Creation API
+    Endpoints in github.com/akuity/kargo
+cves:
+    - CVE-2026-77623
+ghsas:
+    - GHSA-f72x-6fm6-94rq
+references:
+    - advisory: https://github.com/akuity/kargo/security/advisories/GHSA-f72x-6fm6-94rq
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-77623
+    - fix: https://github.com/akuity/kargo/commit/07183012e350cf8c3921574c26aeda8e6dd944ec
+    - fix: https://github.com/akuity/kargo/commit/30fe13615e2a826b4d1d3dd3452737644ceb14a9
+    - fix: https://github.com/akuity/kargo/commit/61a0cb831366ffc96594863bc9b1d8acf899d3da
+    - fix: https://github.com/akuity/kargo/commit/fdacc01420b24878eabf54ba7a9ee8d6b8b2e900
+    - fix: https://github.com/akuity/kargo/pull/8207
+    - web: https://github.com/akuity/kargo/releases/tag/v1.10.9
+    - web: https://github.com/akuity/kargo/releases/tag/v1.11.12
+    - web: https://github.com/akuity/kargo/releases/tag/v1.12.0
+    - web: https://github.com/akuity/kargo/releases/tag/v1.9.10
+source:
+    id: GHSA-f72x-6fm6-94rq
+    created: 2026-12-11T10:20:22.050644-05:00
+review_status: UNREVIEWED
