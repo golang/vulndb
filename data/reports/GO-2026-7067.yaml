@@ -4,30 +4,117 @@ modules:
       versions:
         - fixed: 25.0.19-0.20260930191804-250d0dd1b699+incompatible
         - introduced: 26.0.0-rc1+incompatible
-      unsupported_versions:
-        - last_affected: 28.5.2
       vulnerable_at: 28.5.2+incompatible
+      packages:
+        - package: github.com/docker/docker/libnetwork/drivers/overlay
+          goos:
+            - linux
+          symbols:
+            - setupEncryption
+            - removeEncryption
+            - driver.programMangle
+            - driver.setKeys
+          derived_symbols:
+            - PeerRecord.GoString
+            - PeerRecord.String
+            - PeerRecord.Unmarshal
+            - PeerRecord.XXX_DiscardUnknown
+            - PeerRecord.XXX_Marshal
+            - PeerRecord.XXX_Merge
+            - PeerRecord.XXX_Unmarshal
+            - driver.CreateEndpoint
+            - driver.CreateNetwork
+            - driver.DecodeTableEntry
+            - driver.DeleteEndpoint
+            - driver.DeleteNetwork
+            - driver.DiscoverNew
+            - driver.EventNotify
+            - driver.Join
+            - driver.Leave
+            - driver.NetworkAllocate
+            - driver.NetworkFree
+            - encrMap.String
+            - key.String
+            - peerKey.Scan
+            - peerKey.String
+            - spi.String
     - module: github.com/moby/moby
       versions:
         - fixed: 25.0.19-0.20260930191804-250d0dd1b699+incompatible
         - introduced: 26.0.0-rc1+incompatible
-      unsupported_versions:
-        - last_affected: 28.5.2
       vulnerable_at: 28.5.2+incompatible
+      packages:
+        - package: github.com/moby/moby/libnetwork/drivers/overlay
+          goos:
+            - linux
+          symbols:
+            - setupEncryption
+            - removeEncryption
+            - driver.programMangle
+            - driver.setKeys
+          derived_symbols:
+            - PeerRecord.GoString
+            - PeerRecord.String
+            - PeerRecord.Unmarshal
+            - PeerRecord.XXX_DiscardUnknown
+            - PeerRecord.XXX_Marshal
+            - PeerRecord.XXX_Merge
+            - PeerRecord.XXX_Unmarshal
+            - driver.CreateEndpoint
+            - driver.CreateNetwork
+            - driver.DecodeTableEntry
+            - driver.DeleteEndpoint
+            - driver.DeleteNetwork
+            - driver.DiscoverNew
+            - driver.EventNotify
+            - driver.Join
+            - driver.Leave
+            - driver.NetworkAllocate
+            - driver.NetworkFree
+            - encrMap.String
+            - key.String
+            - peerKey.Scan
+            - peerKey.String
+            - spi.String
+          skip_fix: cannot build via github.com/moby/moby module path (imports github.com/docker/docker/internal/nlwrap)
     - module: github.com/moby/moby/v2
       versions:
         - fixed: 2.0.0-beta.25
       vulnerable_at: 2.0.0-beta.24
+      packages:
+        - package: github.com/moby/moby/v2/daemon/libnetwork/drivers/overlay
+          goos:
+            - linux
+          symbols:
+            - driver.setupEncryption
+            - driver.removeEncryption
+            - driver.programMangle
+            - driver.setKeys
+            - driver.ensureOverlayEncNftTable
+          derived_symbols:
+            - driver.CreateNetwork
+            - driver.DeleteNetwork
+            - driver.DiscoverNew
+            - driver.EventNotify
+            - driver.Join
+            - driver.Leave
+            - peerMap.Walk
 summary: |-
     Moby allows unprivileged local users to inject frames into encrypted Swarm
     overlay networks in github.com/docker/docker
+description: |-
+    In the Linux Swarm overlay network driver, the firewall rules that mark VXLAN
+    datagrams for IPsec encryption match both kernel-originated VXLAN datagrams and
+    forged UDP datagrams sent by userspace processes in the host network namespace.
+    An unprivileged local user on a Linux Swarm node can send forged VXLAN datagrams
+    to the Swarm data-path port and have them encrypted and injected into an
+    encrypted overlay network on peer Swarm nodes.
 cves:
     - CVE-2026-92542
 ghsas:
     - GHSA-6m9p-4h64-m6vh
 references:
     - advisory: https://github.com/moby/moby/security/advisories/GHSA-6m9p-4h64-m6vh
-    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-92542
     - fix: https://github.com/moby/moby/commit/1150173bb7e8c76866125aafe107eb3135e8e6eb
     - fix: https://github.com/moby/moby/commit/250d0dd1b69942c9aa05fddd851414d1824c0534
     - fix: https://github.com/moby/moby/commit/7661845b294b7dc0dcfda5b755cd99a65ef511b8
@@ -35,4 +122,4 @@ references:
 source:
     id: GHSA-6m9p-4h64-m6vh
     created: 2026-12-07T09:49:38.356818-05:00
-review_status: UNREVIEWED
+review_status: REVIEWED
