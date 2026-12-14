@@ -1,0 +1,23 @@
+id: GO-2026-7138
+modules:
+    - module: github.com/go-openapi/swag/yamlutils
+      versions:
+        - fixed: 0.27.1
+      vulnerable_at: 0.27.0
+summary: |-
+    go-openapi swag: Uncontrolled resource consumption via YAML anchor/alias
+    expansion in YAMLToJSON ("billion laughs") (DoS) in github.com/go-openapi/swag/yamlutils
+cves:
+    - CVE-2026-85280
+ghsas:
+    - GHSA-hwp8-w8pv-xq8f
+references:
+    - advisory: https://github.com/go-openapi/swag/security/advisories/GHSA-hwp8-w8pv-xq8f
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-85280
+    - fix: https://github.com/go-openapi/swag/commit/bba3dcff9adadd0fcfc5a4c424828865baa95ba5
+    - fix: https://github.com/go-openapi/swag/pull/220
+    - web: https://github.com/go-openapi/swag/releases/tag/v0.27.1
+source:
+    id: GHSA-hwp8-w8pv-xq8f
+    created: 2026-12-14T09:41:37.41469-05:00
+review_status: UNREVIEWED

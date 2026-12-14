@@ -1,0 +1,23 @@
+id: GO-2026-7135
+modules:
+    - module: github.com/l3montree-dev/devguard
+      versions:
+        - fixed: 1.9.1
+      vulnerable_at: 1.9.0
+summary: |-
+    DevGuard: Missing server-side validation of dependency-proxy "Minimum release
+    age" allows silently disabling the cooldown supply-chain protection in github.com/l3montree-dev/devguard
+cves:
+    - CVE-2026-77527
+ghsas:
+    - GHSA-479r-gv45-rqj9
+references:
+    - advisory: https://github.com/l3montree-dev/devguard/security/advisories/GHSA-479r-gv45-rqj9
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-77527
+    - fix: https://github.com/l3montree-dev/devguard/commit/020a8ec293188161e00bb6fa2b99ecd83cb39dde
+    - fix: https://github.com/l3montree-dev/devguard/pull/2457
+    - web: https://github.com/l3montree-dev/devguard/releases/tag/v1.9.1
+source:
+    id: GHSA-479r-gv45-rqj9
+    created: 2026-12-14T09:42:00.512912-05:00
+review_status: UNREVIEWED

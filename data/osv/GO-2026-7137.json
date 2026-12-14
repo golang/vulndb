@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7137",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "CVE-2026-77566",
+    "GHSA-gxhm-8569-26mq"
+  ],
+  "summary": "DevGuard: Cross-tenant webhook hijacking and deletion: missing organization-ownership check on webhook update/delete in github.com/l3montree-dev/devguard",
+  "details": "DevGuard: Cross-tenant webhook hijacking and deletion: missing organization-ownership check on webhook update/delete in github.com/l3montree-dev/devguard",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/l3montree-dev/devguard",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.9.1"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {}
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/l3montree-dev/devguard/security/advisories/GHSA-gxhm-8569-26mq"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77566"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/l3montree-dev/devguard/commit/6c0d03c17dab365e03cc64019bbc1882ca6ff8c6"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/l3montree-dev/devguard/releases/tag/v1.9.1"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7137",
+    "review_status": "UNREVIEWED"
+  }
+}

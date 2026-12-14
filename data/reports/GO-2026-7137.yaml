@@ -1,0 +1,22 @@
+id: GO-2026-7137
+modules:
+    - module: github.com/l3montree-dev/devguard
+      versions:
+        - fixed: 1.9.1
+      vulnerable_at: 1.9.0
+summary: |-
+    DevGuard: Cross-tenant webhook hijacking and deletion: missing
+    organization-ownership check on webhook update/delete in github.com/l3montree-dev/devguard
+cves:
+    - CVE-2026-77566
+ghsas:
+    - GHSA-gxhm-8569-26mq
+references:
+    - advisory: https://github.com/l3montree-dev/devguard/security/advisories/GHSA-gxhm-8569-26mq
+    - advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-77566
+    - fix: https://github.com/l3montree-dev/devguard/commit/6c0d03c17dab365e03cc64019bbc1882ca6ff8c6
+    - web: https://github.com/l3montree-dev/devguard/releases/tag/v1.9.1
+source:
+    id: GHSA-gxhm-8569-26mq
+    created: 2026-12-14T09:41:45.76446-05:00
+review_status: UNREVIEWED
