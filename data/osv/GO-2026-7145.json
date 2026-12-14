@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7145",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-v9r2-48m8-49fm"
+  ],
+  "summary": "Missing destructive-action confirmation for token rotations and group transfers in github.com/jmrplens/gitlab-mcp-server",
+  "details": "Several destructive actions in the gitlab-mcp-server action catalog, including group transfers, token rotations, runner token resets, OAuth application secret renewals, and push rule edits, lack destructive classification. Calls to these actions reach GitLab without requiring explicit user confirmation across the dynamic, meta, and individual tool surfaces.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/jmrplens/gitlab-mcp-server",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/jmrplens/gitlab-mcp-server/internal/tools",
+            "symbols": [
+              "BuildActionCatalog",
+              "RegisterAll",
+              "RegisterAllMeta"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": {
+        "name": "github.com/jmrplens/gitlab-mcp-server/v2",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/jmrplens/gitlab-mcp-server/v2/internal/tools",
+            "symbols": [
+              "BuildActionCatalog",
+              "RegisterAll",
+              "RegisterAllMeta"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": {
+        "name": "github.com/jmrplens/gitlab-mcp-server/v3",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.6.0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/jmrplens/gitlab-mcp-server/v3/internal/tools",
+            "symbols": [
+              "BuildActionCatalog",
+              "RegisterAll"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/jmrplens/gitlab-mcp-server/security/advisories/GHSA-v9r2-48m8-49fm"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/jmrplens/gitlab-mcp-server/commit/c17422aedacaeb658754a56297729ef83cc7d336"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/jmrplens/gitlab-mcp-server/releases/tag/v3.6.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "mappygrid"
+    },
+    {
+      "name": "cooliscool"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7145",
+    "review_status": "REVIEWED"
+  }
+}

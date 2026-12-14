@@ -1,0 +1,36 @@
+id: GO-2026-7150
+modules:
+    - module: github.com/gobwas/ws
+      versions:
+        - introduced: 1.1.0
+        - fixed: 1.6.0
+      vulnerable_at: 1.5.0
+      packages:
+        - package: github.com/gobwas/ws/wsflate
+          symbols:
+            - Reader.Read
+            - Helper.DecompressTo
+          derived_symbols:
+            - DecompressFrame
+            - DecompressFrameBuffer
+            - Helper.Decompress
+            - Helper.DecompressFrame
+            - Helper.DecompressFrameBuffer
+summary: Unbounded decompression memory amplification in github.com/gobwas/ws/wsflate
+description: |-
+    The wsflate package decompresses permessage-deflate WebSocket payloads without a
+    configurable limit on the inflated output size. Wire-level frame and message
+    limits apply only to compressed bytes, allowing a peer that negotiates
+    permessage-deflate compression to amplify memory allocation by up to ~1000x per
+    message and cause denial of service.
+ghsas:
+    - GHSA-w3c3-gp3p-3wxm
+references:
+    - advisory: https://github.com/gobwas/ws/security/advisories/GHSA-w3c3-gp3p-3wxm
+    - fix: https://github.com/gobwas/ws/commit/b22b37b1ab067ccf034e8aec560c5e327f417f33
+    - fix: https://github.com/gobwas/ws/pull/250
+    - web: https://github.com/gobwas/ws/releases/tag/v1.6.0
+source:
+    id: go-security-team
+    created: 2026-12-14T09:41:12.212918-05:00
+review_status: REVIEWED

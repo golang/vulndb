@@ -1,0 +1,50 @@
+id: GO-2026-7145
+modules:
+    - module: github.com/jmrplens/gitlab-mcp-server
+      vulnerable_at: 1.6.1
+      packages:
+        - package: github.com/jmrplens/gitlab-mcp-server/internal/tools
+          symbols:
+            - BuildActionCatalog
+            - RegisterAll
+          derived_symbols:
+            - RegisterAllMeta
+    - module: github.com/jmrplens/gitlab-mcp-server/v2
+      vulnerable_at: 2.7.5
+      packages:
+        - package: github.com/jmrplens/gitlab-mcp-server/v2/internal/tools
+          symbols:
+            - BuildActionCatalog
+          derived_symbols:
+            - RegisterAll
+            - RegisterAllMeta
+    - module: github.com/jmrplens/gitlab-mcp-server/v3
+      versions:
+        - fixed: 3.6.0
+      vulnerable_at: 3.5.0
+      packages:
+        - package: github.com/jmrplens/gitlab-mcp-server/v3/internal/tools
+          symbols:
+            - BuildActionCatalog
+          derived_symbols:
+            - RegisterAll
+summary: Missing destructive-action confirmation for token rotations and group transfers in github.com/jmrplens/gitlab-mcp-server
+description: |-
+    Several destructive actions in the gitlab-mcp-server action catalog, including
+    group transfers, token rotations, runner token resets, OAuth application secret
+    renewals, and push rule edits, lack destructive classification. Calls to these
+    actions reach GitLab without requiring explicit user confirmation across the
+    dynamic, meta, and individual tool surfaces.
+ghsas:
+    - GHSA-v9r2-48m8-49fm
+credits:
+    - mappygrid
+    - cooliscool
+references:
+    - advisory: https://github.com/jmrplens/gitlab-mcp-server/security/advisories/GHSA-v9r2-48m8-49fm
+    - fix: https://github.com/jmrplens/gitlab-mcp-server/commit/c17422aedacaeb658754a56297729ef83cc7d336
+    - web: https://github.com/jmrplens/gitlab-mcp-server/releases/tag/v3.6.0
+source:
+    id: go-security-team
+    created: 2026-12-14T09:41:17.48092-05:00
+review_status: REVIEWED

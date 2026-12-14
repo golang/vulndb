@@ -1,0 +1,44 @@
+id: GO-2026-7143
+modules:
+    - module: github.com/jmrplens/gitlab-mcp-server
+      versions:
+        - introduced: 1.1.0
+      vulnerable_at: 1.6.1
+      packages:
+        - package: github.com/jmrplens/gitlab-mcp-server/internal/serverpool
+          symbols:
+            - ResolveRequestOptions
+            - normalizeGitLabURL
+          derived_symbols:
+            - ExtractGitLabURL
+    - module: github.com/jmrplens/gitlab-mcp-server/v2
+      vulnerable_at: 2.7.5
+      packages:
+        - package: github.com/jmrplens/gitlab-mcp-server/v2/internal/serverpool
+          symbols:
+            - ResolveRequestOptions
+            - normalizeGitLabURL
+          derived_symbols:
+            - ExtractGitLabURL
+summary: Server-Side Request Forgery via GITLAB-URL header in github.com/jmrplens/gitlab-mcp-server
+description: |-
+    In legacy HTTP mode, when the operator has not configured a fixed GitLab URL,
+    gitlab-mcp-server accepts a per-request base URL from the GITLAB-URL HTTP
+    header. URL validation checks only basic syntax and does not restrict loopback,
+    private, link-local, metadata, or internal hosts before creating a client and
+    issuing discovery requests, allowing any client able to reach the HTTP endpoint
+    to perform server-side request forgery. This is fixed in
+    github.com/jmrplens/gitlab-mcp-server/v3 v3.0.0.
+ghsas:
+    - GHSA-fcj2-hj27-hj26
+credits:
+    - avishaigonen-pluto
+references:
+    - advisory: https://github.com/jmrplens/gitlab-mcp-server/security/advisories/GHSA-fcj2-hj27-hj26
+    - fix: https://github.com/jmrplens/gitlab-mcp-server/commit/c70fdf7b3de3a33d4c8f5bb7eed2fbfcf964486b
+    - fix: https://github.com/jmrplens/gitlab-mcp-server/pull/407
+    - web: https://github.com/jmrplens/gitlab-mcp-server/releases/tag/v3.0.0
+source:
+    id: go-security-team
+    created: 2026-12-14T09:41:21.346141-05:00
+review_status: REVIEWED

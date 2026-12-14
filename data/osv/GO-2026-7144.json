@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7144",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-rxjw-584q-hxjr"
+  ],
+  "summary": "Relative path traversal in GitLab API request paths in github.com/jmrplens/gitlab-mcp-server",
+  "details": "Tool arguments interpolated into GitLab API request paths are not checked for path separators or dot segments. A crafted argument (for example via prompt injection) can construct a request path containing dot segments that, when normalized by a front proxy or GitLab, redirects the request to an unintended GitLab API endpoint under the caller's token and bypasses per-action server controls.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/jmrplens/gitlab-mcp-server",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/jmrplens/gitlab-mcp-server/internal/gitlab",
+            "symbols": [
+              "Client.CurrentUser",
+              "Client.CurrentUsername",
+              "Client.DetectEnterprise",
+              "Client.EnsureInitialized",
+              "Client.Initialize",
+              "Client.Ping",
+              "DetectScopes",
+              "dotUnescapeTransport.RoundTrip",
+              "resilienceTransport.RoundTrip"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": {
+        "name": "github.com/jmrplens/gitlab-mcp-server/v2",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/jmrplens/gitlab-mcp-server/v2/internal/gitlab",
+            "symbols": [
+              "Client.CredentialRejected",
+              "Client.CurrentUser",
+              "Client.CurrentUsername",
+              "Client.DetectEnterprise",
+              "Client.DetectTier",
+              "Client.EnsureInitialized",
+              "Client.Initialize",
+              "Client.Ping",
+              "DetectScopes",
+              "dotUnescapeTransport.RoundTrip",
+              "resilienceTransport.RoundTrip"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "package": {
+        "name": "github.com/jmrplens/gitlab-mcp-server/v3",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.4.0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/jmrplens/gitlab-mcp-server/v3/internal/gitlab",
+            "symbols": [
+              "Client.AtLeast",
+              "Client.CheckCredential",
+              "Client.CheckCredentialDetail",
+              "Client.CurrentUser",
+              "Client.CurrentUsername",
+              "Client.DetectEnterprise",
+              "Client.DetectTier",
+              "Client.EnsureInitialized",
+              "Client.Initialize",
+              "Client.Ping",
+              "Client.ReadFineGrained",
+              "Client.ReadFineGrainedAt",
+              "Client.ReadVersion",
+              "Client.RefreshAuthority",
+              "DescribeToken",
+              "DetectToken",
+              "NewClient",
+              "NewClientWithToken",
+              "NewClientWithTokenRetries",
+              "NewOAuthClientWithToken",
+              "ReadGrant",
+              "RedetectToken",
+              "apiTransport",
+              "dotUnescapeTransport.RoundTrip",
+              "outboundBoundaryTransport.RoundTrip",
+              "resilienceTransport.RoundTrip"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/jmrplens/gitlab-mcp-server/security/advisories/GHSA-rxjw-584q-hxjr"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/jmrplens/gitlab-mcp-server/commit/39b7093afffede232184c1e385b1ef4a215b0258"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/jmrplens/gitlab-mcp-server/releases/tag/v3.4.0"
+    }
+  ],
+  "credits": [
+    {
+      "name": "jmrplens"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7144",
+    "review_status": "REVIEWED"
+  }
+}

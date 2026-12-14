@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.3.1",
+  "id": "GO-2026-7150",
+  "modified": "0001-01-01T00:00:00Z",
+  "published": "0001-01-01T00:00:00Z",
+  "aliases": [
+    "GHSA-w3c3-gp3p-3wxm"
+  ],
+  "summary": "Unbounded decompression memory amplification in github.com/gobwas/ws/wsflate",
+  "details": "The wsflate package decompresses permessage-deflate WebSocket payloads without a configurable limit on the inflated output size. Wire-level frame and message limits apply only to compressed bytes, allowing a peer that negotiates permessage-deflate compression to amplify memory allocation by up to ~1000x per message and cause denial of service.",
+  "affected": [
+    {
+      "package": {
+        "name": "github.com/gobwas/ws",
+        "ecosystem": "Go"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "1.1.0"
+            },
+            {
+              "fixed": "1.6.0"
+            }
+          ]
+        }
+      ],
+      "ecosystem_specific": {
+        "imports": [
+          {
+            "path": "github.com/gobwas/ws/wsflate",
+            "symbols": [
+              "DecompressFrame",
+              "DecompressFrameBuffer",
+              "Helper.Decompress",
+              "Helper.DecompressFrame",
+              "Helper.DecompressFrameBuffer",
+              "Helper.DecompressTo",
+              "Reader.Read"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://github.com/gobwas/ws/security/advisories/GHSA-w3c3-gp3p-3wxm"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/gobwas/ws/commit/b22b37b1ab067ccf034e8aec560c5e327f417f33"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/gobwas/ws/pull/250"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/gobwas/ws/releases/tag/v1.6.0"
+    }
+  ],
+  "database_specific": {
+    "url": "https://pkg.go.dev/vuln/GO-2026-7150",
+    "review_status": "REVIEWED"
+  }
+}

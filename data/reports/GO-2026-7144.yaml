@@ -1,0 +1,88 @@
+id: GO-2026-7144
+modules:
+    - module: github.com/jmrplens/gitlab-mcp-server
+      vulnerable_at: 1.6.1
+      packages:
+        - package: github.com/jmrplens/gitlab-mcp-server/internal/gitlab
+          symbols:
+            - dotUnescapeTransport.RoundTrip
+          derived_symbols:
+            - Client.CurrentUser
+            - Client.CurrentUsername
+            - Client.DetectEnterprise
+            - Client.EnsureInitialized
+            - Client.Initialize
+            - Client.Ping
+            - DetectScopes
+            - resilienceTransport.RoundTrip
+    - module: github.com/jmrplens/gitlab-mcp-server/v2
+      vulnerable_at: 2.7.5
+      packages:
+        - package: github.com/jmrplens/gitlab-mcp-server/v2/internal/gitlab
+          symbols:
+            - dotUnescapeTransport.RoundTrip
+          derived_symbols:
+            - Client.CredentialRejected
+            - Client.CurrentUser
+            - Client.CurrentUsername
+            - Client.DetectEnterprise
+            - Client.DetectTier
+            - Client.EnsureInitialized
+            - Client.Initialize
+            - Client.Ping
+            - DetectScopes
+            - resilienceTransport.RoundTrip
+    - module: github.com/jmrplens/gitlab-mcp-server/v3
+      versions:
+        - fixed: 3.4.0
+      vulnerable_at: 3.3.0
+      packages:
+        - package: github.com/jmrplens/gitlab-mcp-server/v3/internal/gitlab
+          symbols:
+            - apiTransport
+            - dotUnescapeTransport.RoundTrip
+          derived_symbols:
+            - Client.AtLeast
+            - Client.CheckCredential
+            - Client.CheckCredentialDetail
+            - Client.CurrentUser
+            - Client.CurrentUsername
+            - Client.DetectEnterprise
+            - Client.DetectTier
+            - Client.EnsureInitialized
+            - Client.Initialize
+            - Client.Ping
+            - Client.ReadFineGrained
+            - Client.ReadFineGrainedAt
+            - Client.ReadVersion
+            - Client.RefreshAuthority
+            - DescribeToken
+            - DetectToken
+            - NewClient
+            - NewClientWithToken
+            - NewClientWithTokenRetries
+            - NewOAuthClientWithToken
+            - ReadGrant
+            - RedetectToken
+            - outboundBoundaryTransport.RoundTrip
+            - resilienceTransport.RoundTrip
+summary: Relative path traversal in GitLab API request paths in github.com/jmrplens/gitlab-mcp-server
+description: |-
+    Tool arguments interpolated into GitLab API request paths are not checked for
+    path separators or dot segments. A crafted argument (for example via prompt
+    injection) can construct a request path containing dot segments that, when
+    normalized by a front proxy or GitLab, redirects the request to an unintended
+    GitLab API endpoint under the caller's token and bypasses per-action server
+    controls.
+ghsas:
+    - GHSA-rxjw-584q-hxjr
+credits:
+    - jmrplens
+references:
+    - advisory: https://github.com/jmrplens/gitlab-mcp-server/security/advisories/GHSA-rxjw-584q-hxjr
+    - fix: https://github.com/jmrplens/gitlab-mcp-server/commit/39b7093afffede232184c1e385b1ef4a215b0258
+    - web: https://github.com/jmrplens/gitlab-mcp-server/releases/tag/v3.4.0
+source:
+    id: go-security-team
+    created: 2026-12-14T09:41:18.076067-05:00
+review_status: REVIEWED
