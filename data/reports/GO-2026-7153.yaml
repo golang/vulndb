@@ -1,0 +1,18 @@
+id: GO-2026-7153
+modules:
+    - module: go.qbee.io/transport
+      versions:
+        - fixed: 1.26.27
+      vulnerable_at: 1.26.25
+summary: 'go.qbee.io/transport: Symlink-chain path traversal in TAR extraction'
+ghsas:
+    - GHSA-6jjj-57g2-ph6c
+references:
+    - advisory: https://github.com/qbee-io/transport/security/advisories/GHSA-6jjj-57g2-ph6c
+    - fix: https://github.com/qbee-io/transport/commit/efafee959ac192f4082f2667f5c2adfd2afb8105
+    - web: https://github.com/qbee-io/transport/releases#release-v1.26.27
+    - web: https://nvd.nist.gov/vuln/detail/CVE-2026-55828
+source:
+    id: GHSA-6jjj-57g2-ph6c
+    created: 2026-12-16T13:56:05.221197-05:00
+review_status: UNREVIEWED
